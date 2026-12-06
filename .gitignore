@@ -44,3 +44,4 @@ docs/environment-review.md
 # Real production settings for a local test of deploy/; only the examples are committed
 deploy/env/*
 !deploy/env/*.example
+.vitest/
