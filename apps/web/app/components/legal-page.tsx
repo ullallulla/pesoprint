@@ -48,7 +48,7 @@ const components: Components = {
 /** A legal text (terms, privacy policy), written in Markdown. */
 export function LegalPage({ title, children }: { title: string; children: string }) {
     return (
-        <main className='mx-auto w-full max-w-3xl flex-1 px-4 py-12 md:py-16'>
+        <main className='mx-auto w-full max-w-[84rem] flex-1 px-4 py-12 md:px-6 md:py-16 *:max-w-3xl'>
             <h1 className='text-4xl font-bold tracking-tight'>{title}</h1>
             <div className='mt-4 text-muted-foreground'>
                 <ReactMarkdown components={components}>{children}</ReactMarkdown>

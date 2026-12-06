@@ -1,0 +1,369 @@
+{
+    "schemaVersion": 2,
+    "generatedAt": "2026-12-06T12:00:00Z",
+    "title": "Design System: Pesoprint",
+    "extensions": {
+        "colorMeta": {
+            "signal": {
+                "role": "primary",
+                "displayName": "Station Brick",
+                "canonical": "#c05c45",
+                "tonalRamp": [
+                    "oklch(0.15 0.051 35)",
+                    "oklch(0.27 0.091 35)",
+                    "oklch(0.44 0.12 35)",
+                    "oklch(0.5 0.13 35)",
+                    "#c05c45",
+                    "oklch(0.75 0.084 35)",
+                    "oklch(0.87 0.044 35)",
+                    "oklch(0.945 0.025 35)"
+                ]
+            },
+            "signal-deep": {
+                "role": "primary",
+                "displayName": "Brick Deep",
+                "canonical": "oklch(0.5 0.13 35)"
+            },
+            "signal-deeper": {
+                "role": "primary",
+                "displayName": "Brick Deeper",
+                "canonical": "oklch(0.44 0.12 35)"
+            },
+            "signal-soft": {
+                "role": "primary",
+                "displayName": "Brick Wash",
+                "canonical": "oklch(0.945 0.025 35)"
+            },
+            "ink": {
+                "role": "neutral",
+                "displayName": "Ink",
+                "canonical": "oklch(0.22 0.005 270)",
+                "tonalRamp": [
+                    "oklch(0.15 0.002 270)",
+                    "oklch(0.22 0.005 270)",
+                    "oklch(0.39 0.005 270)",
+                    "oklch(0.47 0.008 270)",
+                    "oklch(0.66 0.008 270)",
+                    "oklch(0.75 0.003 270)",
+                    "oklch(0.87 0.002 270)",
+                    "oklch(0.95 0.001 270)"
+                ]
+            },
+            "ink-soft": {
+                "role": "neutral",
+                "displayName": "Soft Ink",
+                "canonical": "oklch(0.47 0.008 270)"
+            },
+            "ink-faint": {
+                "role": "neutral",
+                "displayName": "Faint Ink",
+                "canonical": "oklch(0.66 0.008 270)"
+            },
+            "ground": {
+                "role": "neutral",
+                "displayName": "Concourse",
+                "canonical": "oklch(0.973 0.002 100)",
+                "tonalRamp": [
+                    "oklch(0.15 0.001 100)",
+                    "oklch(0.27 0.001 100)",
+                    "oklch(0.39 0.002 100)",
+                    "oklch(0.51 0.002 100)",
+                    "oklch(0.8 0.005 100)",
+                    "oklch(0.905 0.004 100)",
+                    "oklch(0.945 0.002 100)",
+                    "oklch(0.973 0.002 100)"
+                ]
+            },
+            "panel": {
+                "role": "neutral",
+                "displayName": "Sign White",
+                "canonical": "oklch(1 0 0)"
+            },
+            "photo": {
+                "role": "neutral",
+                "displayName": "Photo Grey",
+                "canonical": "oklch(0.945 0.004 85)"
+            },
+            "well": {
+                "role": "neutral",
+                "displayName": "Well",
+                "canonical": "oklch(0.945 0.002 100)"
+            },
+            "rule": {
+                "role": "neutral",
+                "displayName": "Hairline",
+                "canonical": "oklch(0.905 0.004 100)"
+            },
+            "rule-strong": {
+                "role": "neutral",
+                "displayName": "Firm Rule",
+                "canonical": "oklch(0.8 0.005 100)"
+            },
+            "destructive": {
+                "role": "error",
+                "displayName": "Fault Red",
+                "canonical": "oklch(0.52 0.19 25)"
+            }
+        },
+        "typographyMeta": {
+            "display": {
+                "displayName": "Display",
+                "purpose": "The home headline only."
+            },
+            "headline": {
+                "displayName": "Headline",
+                "purpose": "Product title and operate-page titles."
+            },
+            "section": {
+                "displayName": "Section",
+                "purpose": "Section headings (Featured, New models, About this model)."
+            },
+            "sign": {
+                "displayName": "Sign",
+                "purpose": "The name line of a way sign."
+            },
+            "title": {
+                "displayName": "Title",
+                "purpose": "Product card titles."
+            },
+            "label": {
+                "displayName": "Label",
+                "purpose": "Buttons, nav links, filter chips, field labels, prices beside pictograms."
+            },
+            "body": {
+                "displayName": "Body",
+                "purpose": "Running text and descriptions."
+            },
+            "lead": {
+                "displayName": "Lead",
+                "purpose": "The explainer line under the home headline, max 46ch."
+            },
+            "meta": {
+                "displayName": "Meta",
+                "purpose": "Category and counts on cards, footer legal line."
+            }
+        },
+        "shadows": [
+            {
+                "name": "hover-lift-card",
+                "value": "0 10px 24px -14px oklch(0.22 0.005 270 / 0.35)",
+                "purpose": "Product card on hover, with a 2px lift and Firm Rule border."
+            },
+            {
+                "name": "hover-lift-sign",
+                "value": "0 10px 24px -16px oklch(0.22 0.005 270 / 0.4)",
+                "purpose": "Home way sign on hover and focus, with a 2px lift and Soft Ink border."
+            },
+            {
+                "name": "inset-hairline",
+                "value": "inset 0 0 0 1px oklch(0.905 0.004 100)",
+                "purpose": "Edge of an off pictogram tile."
+            },
+            {
+                "name": "focus-ring",
+                "value": "outline: 2px solid ink; outline-offset: 2px (3px around a whole card)",
+                "purpose": "The single, unlayered focus ring."
+            }
+        ],
+        "motion": [
+            {
+                "name": "ease-out-quart",
+                "value": "cubic-bezier(0.25, 1, 0.5, 1)",
+                "purpose": "Panel lift and arrow slide, 200ms."
+            },
+            {
+                "name": "control-colour",
+                "value": "150ms ease-out",
+                "purpose": "Button background, colour and border transitions only."
+            },
+            {
+                "name": "lift",
+                "value": "translateY(-2px)",
+                "purpose": "Hover lift of a clickable panel; removed under reduced motion."
+            },
+            {
+                "name": "arrow-advance",
+                "value": "translateX(4px)",
+                "purpose": "A sign's arrow on hover; 2px on 'See all' links; removed under reduced motion."
+            },
+            {
+                "name": "nav-progress",
+                "value": "1.1s ease-in-out infinite",
+                "purpose": "Indeterminate navigation bar; static at 60% opacity under reduced motion."
+            }
+        ],
+        "breakpoints": [
+            {
+                "name": "sm",
+                "value": "640px"
+            },
+            {
+                "name": "md",
+                "value": "768px"
+            },
+            {
+                "name": "lg",
+                "value": "1024px"
+            },
+            {
+                "name": "xl",
+                "value": "1280px"
+            },
+            {
+                "name": "container",
+                "value": "84rem"
+            }
+        ]
+    },
+    "components": [
+        {
+            "name": "Primary Button",
+            "kind": "button",
+            "refersTo": "button-primary",
+            "description": "Brick Deep fill with white text; one per view, for the action that matters. Hover to Brick Deeper.",
+            "html": "<button class=\"ds-btn-primary\">Add to cart</button>",
+            "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 16px; border: none; border-radius: 0.4rem; background: var(--color-signal-deep, oklch(0.5 0.13 35)); color: #fff; font-family: 'Schibsted Grotesk Variable', 'Inter Variable', sans-serif; font-size: 0.9375rem; font-weight: 600; cursor: pointer; transition: background-color 150ms ease-out; } .ds-btn-primary:hover { background: var(--color-signal-deeper, oklch(0.44 0.12 35)); } .ds-btn-primary:focus-visible { outline: 2px solid var(--color-ink, oklch(0.22 0.005 270)); outline-offset: 2px; }"
+        },
+        {
+            "name": "Ink Button",
+            "kind": "button",
+            "refersTo": "button-ink",
+            "description": "A strong action that is not the page's main one.",
+            "html": "<button class=\"ds-btn-ink\">Continue</button>",
+            "css": ".ds-btn-ink { display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border: none; border-radius: 0.4rem; background: var(--color-ink, oklch(0.22 0.005 270)); color: #fff; font-family: 'Schibsted Grotesk Variable', 'Inter Variable', sans-serif; font-size: 0.9375rem; font-weight: 600; cursor: pointer; transition: background-color 150ms ease-out; } .ds-btn-ink:hover { background: oklch(0.22 0.005 270 / 0.85); } .ds-btn-ink:focus-visible { outline: 2px solid var(--color-ink, oklch(0.22 0.005 270)); outline-offset: 2px; }"
+        },
+        {
+            "name": "Outline Button",
+            "kind": "button",
+            "refersTo": "button-outline",
+            "description": "Secondary actions such as View cart and file downloads.",
+            "html": "<button class=\"ds-btn-outline\">View cart</button>",
+            "css": ".ds-btn-outline { display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border: 1px solid var(--color-rule-strong, oklch(0.8 0.005 100)); border-radius: 0.4rem; background: var(--color-panel, #fff); color: var(--color-ink, oklch(0.22 0.005 270)); font-family: 'Schibsted Grotesk Variable', 'Inter Variable', sans-serif; font-size: 0.9375rem; font-weight: 600; cursor: pointer; transition: background-color 150ms ease-out, border-color 150ms ease-out; } .ds-btn-outline:hover { background: var(--color-ground, oklch(0.973 0.002 100)); border-color: var(--color-ink-soft, oklch(0.47 0.008 270)); } .ds-btn-outline:focus-visible { outline: 2px solid var(--color-ink, oklch(0.22 0.005 270)); outline-offset: 2px; }"
+        },
+        {
+            "name": "Text Input",
+            "kind": "input",
+            "refersTo": "input",
+            "description": "White field, Firm Rule border, ink focus ring.",
+            "html": "<input class=\"ds-input\" type=\"search\" placeholder=\"Search models\" />",
+            "css": ".ds-input { height: 40px; width: 260px; padding: 4px 12px; border: 1px solid var(--color-rule-strong, oklch(0.8 0.005 100)); border-radius: 0.4rem; background: var(--color-panel, #fff); color: var(--color-ink, oklch(0.22 0.005 270)); font-family: 'Inter Variable', sans-serif; font-size: 0.875rem; transition: border-color 150ms ease-out; } .ds-input::placeholder { color: var(--color-ink-soft, oklch(0.47 0.008 270)); } .ds-input:hover { border-color: var(--color-ink-soft, oklch(0.47 0.008 270)); } .ds-input:focus-visible { outline: 2px solid var(--color-ink, oklch(0.22 0.005 270)); outline-offset: 2px; }"
+        },
+        {
+            "name": "Way Pictograms",
+            "kind": "custom",
+            "refersTo": "pictogram",
+            "description": "The three ways as station pictograms, lit where offered and greyed where not.",
+            "html": "<div class=\"ds-ways\"><span class=\"ds-picto\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 15V3\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10 5 5 5-5\"/></svg></span><span class=\"ds-picto\" data-off><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 2v4a2 2 0 0 0 2 2h4\"/><path d=\"M4 7V4a2 2 0 0 1 2-2h8l6 6v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-1\"/><path d=\"m3 15 4 2 4-2\"/><path d=\"M7 17v5\"/><path d=\"M11 15v5l-4 2-4-2v-5l4-2z\"/></svg></span><span class=\"ds-picto\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\"/><path d=\"M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6\"/><rect x=\"6\" y=\"14\" width=\"12\" height=\"8\" rx=\"1\"/></svg></span></div>",
+            "css": ".ds-ways { display: flex; gap: 16px; } .ds-picto { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 0.375rem; background: var(--color-signal, #c05c45); color: #fff; } .ds-picto svg { width: 60%; height: 60%; } .ds-picto[data-off] { background: var(--color-ground, oklch(0.973 0.002 100)); color: var(--color-ink-faint, oklch(0.66 0.008 270)); box-shadow: inset 0 0 0 1px var(--color-rule, oklch(0.905 0.004 100)); }"
+        },
+        {
+            "name": "Way Sign",
+            "kind": "custom",
+            "refersTo": "way-sign",
+            "description": "A home direction sign: pictogram, name, one line, arrow; lifts and advances on hover.",
+            "html": "<a class=\"ds-sign\" href=\"#\"><span class=\"ds-sign-picto\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 15V3\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10 5 5 5-5\"/></svg></span><span class=\"ds-sign-text\"><span class=\"ds-sign-name\">Free file</span><span class=\"ds-sign-line\">Download it and print it yourself. No account needed.</span></span><svg class=\"ds-sign-arrow\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></a>",
+            "css": ".ds-sign { display: flex; align-items: center; gap: 16px; max-width: 420px; padding: 20px; border: 1px solid var(--color-rule, oklch(0.905 0.004 100)); border-radius: 0.5rem; background: var(--color-panel, #fff); color: var(--color-ink, oklch(0.22 0.005 270)); text-decoration: none; transition: border-color 200ms cubic-bezier(0.25,1,0.5,1), box-shadow 200ms cubic-bezier(0.25,1,0.5,1), transform 200ms cubic-bezier(0.25,1,0.5,1); } .ds-sign:hover, .ds-sign:focus-visible { transform: translateY(-2px); border-color: var(--color-ink-soft, oklch(0.47 0.008 270)); box-shadow: 0 10px 24px -16px oklch(0.22 0.005 270 / 0.4); } .ds-sign:focus-visible { outline: 2px solid var(--color-ink, oklch(0.22 0.005 270)); outline-offset: 2px; } .ds-sign-picto { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 48px; height: 48px; border-radius: 0.5rem; background: var(--color-signal, #c05c45); color: #fff; } .ds-sign-picto svg { width: 60%; height: 60%; } .ds-sign-text { display: flex; flex: 1; flex-direction: column; gap: 2px; } .ds-sign-name { font-family: 'Schibsted Grotesk Variable', 'Inter Variable', sans-serif; font-size: 1.125rem; font-weight: 700; letter-spacing: -0.01em; } .ds-sign-line { font-family: 'Inter Variable', sans-serif; font-size: 0.875rem; line-height: 1.375; color: var(--color-ink-soft, oklch(0.47 0.008 270)); } .ds-sign-arrow { width: 20px; height: 20px; flex-shrink: 0; color: var(--color-ink-soft, oklch(0.47 0.008 270)); transition: transform 200ms cubic-bezier(0.25,1,0.5,1), color 200ms; } .ds-sign:hover .ds-sign-arrow { transform: translateX(4px); color: var(--color-ink, oklch(0.22 0.005 270)); } @media (prefers-reduced-motion: reduce) { .ds-sign:hover, .ds-sign:focus-visible, .ds-sign:hover .ds-sign-arrow { transform: none; } }"
+        },
+        {
+            "name": "Product Card",
+            "kind": "card",
+            "refersTo": "panel",
+            "description": "Photo on Photo Grey, title, meta row, the three ways with values.",
+            "html": "<article class=\"ds-card\"><div class=\"ds-card-photo\"></div><div class=\"ds-card-body\"><h3 class=\"ds-card-title\"><a href=\"#\">Cable clip set</a></h3><div class=\"ds-card-meta\"><span>Functional parts</span><span>1.2k</span></div><ul class=\"ds-card-ways\"><li><span class=\"ds-card-picto\"></span><b>Free</b></li><li><span class=\"ds-card-picto\" data-off></span></li><li><span class=\"ds-card-picto\"></span><b>from €12.00</b></li></ul></div></article>",
+            "css": ".ds-card { position: relative; display: flex; flex-direction: column; width: 280px; overflow: hidden; border: 1px solid var(--color-rule, oklch(0.905 0.004 100)); border-radius: 0.5rem; background: var(--color-panel, #fff); transition: transform 200ms cubic-bezier(0.25,1,0.5,1), box-shadow 200ms cubic-bezier(0.25,1,0.5,1), border-color 200ms; } .ds-card:hover { transform: translateY(-2px); border-color: var(--color-rule-strong, oklch(0.8 0.005 100)); box-shadow: 0 10px 24px -14px oklch(0.22 0.005 270 / 0.35); } .ds-card:has(a:focus-visible) { outline: 2px solid var(--color-ink, oklch(0.22 0.005 270)); outline-offset: 3px; } .ds-card a:focus-visible { outline: none; } .ds-card-photo { aspect-ratio: 4 / 3; background: var(--color-photo, oklch(0.945 0.004 85)); } .ds-card-body { display: flex; flex-direction: column; gap: 2px; padding: 14px 16px 16px; } .ds-card-title { margin: 0; font-family: 'Schibsted Grotesk Variable', 'Inter Variable', sans-serif; font-size: 1.0625rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.375; } .ds-card-title a { color: var(--color-ink, oklch(0.22 0.005 270)); text-decoration: none; } .ds-card-title a::after { content: ''; position: absolute; inset: 0; } .ds-card-meta { display: flex; justify-content: space-between; font-family: 'Inter Variable', sans-serif; font-size: 0.75rem; color: var(--color-ink-soft, oklch(0.47 0.008 270)); } .ds-card-ways { display: flex; gap: 16px; margin: 0; padding: 12px 0 0; list-style: none; } .ds-card-ways li { display: flex; align-items: center; gap: 6px; font-family: 'Schibsted Grotesk Variable', sans-serif; font-size: 0.875rem; } .ds-card-picto { width: 24px; height: 24px; border-radius: 0.375rem; background: var(--color-signal, #c05c45); } .ds-card-picto[data-off] { background: var(--color-ground, oklch(0.973 0.002 100)); box-shadow: inset 0 0 0 1px var(--color-rule, oklch(0.905 0.004 100)); }"
+        },
+        {
+            "name": "Filter Chip",
+            "kind": "chip",
+            "refersTo": "filter-chip",
+            "description": "Catalogue filter; active gets a brick border and wash.",
+            "html": "<div class=\"ds-chips\"><a class=\"ds-chip\" href=\"#\">Everything</a><a class=\"ds-chip\" aria-current=\"true\" href=\"#\">Prints</a></div>",
+            "css": ".ds-chips { display: flex; gap: 8px; } .ds-chip { display: inline-flex; align-items: center; height: 40px; padding: 0 14px; border: 1px solid var(--color-rule-strong, oklch(0.8 0.005 100)); border-radius: 0.4rem; background: var(--color-panel, #fff); color: var(--color-ink-soft, oklch(0.47 0.008 270)); font-family: 'Schibsted Grotesk Variable', 'Inter Variable', sans-serif; font-size: 0.875rem; font-weight: 600; text-decoration: none; transition: border-color 150ms, color 150ms; } .ds-chip:hover { border-color: var(--color-ink-soft, oklch(0.47 0.008 270)); color: var(--color-ink, oklch(0.22 0.005 270)); } .ds-chip[aria-current] { border-color: var(--color-signal, #c05c45); background: var(--color-signal-soft, oklch(0.945 0.025 35)); color: var(--color-ink, oklch(0.22 0.005 270)); } .ds-chip:focus-visible { outline: 2px solid var(--color-ink, oklch(0.22 0.005 270)); outline-offset: 2px; }"
+        },
+        {
+            "name": "Header Navigation",
+            "kind": "nav",
+            "refersTo": "nav-link",
+            "description": "Sticky 64px white bar; current page marked by a 3px brick bar.",
+            "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-logo\" href=\"#\"><span>P</span>Pesoprint</a><a class=\"ds-nav-link\" aria-current=\"page\" href=\"#\">All models</a><a class=\"ds-nav-link\" href=\"#\">Free files</a><a class=\"ds-nav-link\" href=\"#\">Prints</a></nav>",
+            "css": ".ds-nav { display: flex; align-items: center; gap: 4px; height: 64px; padding: 0 24px; border-bottom: 1px solid var(--color-rule, oklch(0.905 0.004 100)); background: var(--color-panel, #fff); } .ds-nav-logo { display: flex; align-items: center; gap: 8px; margin-right: 20px; font-family: 'Schibsted Grotesk Variable', sans-serif; font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; color: var(--color-ink, oklch(0.22 0.005 270)); text-decoration: none; } .ds-nav-logo span { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 0.4rem; background: var(--color-ink, oklch(0.22 0.005 270)); color: #fff; font-size: 1rem; } .ds-nav-link { position: relative; display: flex; align-items: center; height: 64px; padding: 0 12px; font-family: 'Schibsted Grotesk Variable', sans-serif; font-size: 0.9375rem; font-weight: 600; color: var(--color-ink-soft, oklch(0.47 0.008 270)); text-decoration: none; transition: color 150ms; } .ds-nav-link::after { content: ''; position: absolute; left: 12px; right: 12px; bottom: 0; height: 3px; border-radius: 2px 2px 0 0; background: transparent; } .ds-nav-link:hover { color: var(--color-ink, oklch(0.22 0.005 270)); } .ds-nav-link[aria-current] { color: var(--color-ink, oklch(0.22 0.005 270)); } .ds-nav-link[aria-current]::after { background: var(--color-signal, #c05c45); } .ds-nav-link:focus-visible { outline: 2px solid var(--color-ink, oklch(0.22 0.005 270)); outline-offset: 2px; }"
+        },
+        {
+            "name": "Soft Badge",
+            "kind": "chip",
+            "refersTo": "badge-soft",
+            "description": "Everyday tag: Brick Deep on Brick Wash.",
+            "html": "<span class=\"ds-badge\">In your library</span>",
+            "css": ".ds-badge { display: inline-flex; align-items: center; padding: 2px 6px; border-radius: 0.3rem; background: var(--color-signal-soft, oklch(0.945 0.025 35)); color: var(--color-signal-deep, oklch(0.5 0.13 35)); font-family: 'Schibsted Grotesk Variable', sans-serif; font-size: 0.75rem; font-weight: 600; }"
+        }
+    ],
+    "narrative": {
+        "northStar": "The Calm Station",
+        "overview": "The shop is a quiet Nordic station concourse. Every model can be reached three ways (Free file, File to buy, Print), and those ways are signposted like platforms: a small brick-red pictogram tile, a short grotesk name, a line of plain explanation, an arrow. Everything else steps back. The ground is a barely warm off-white, content sits on white sign panels edged by a single hairline, and the object photos sit on their own pale neutral so the model, not the interface, is the thing you look at.\n\nDensity is moderate and airy. One container (84rem) holds every storefront page; sections are separated by thin rules and generous vertical space rather than by colour bands. The signal family is scarce by design: the brick itself (#C05C45) marks the way pictograms and active states (the nav underline, the selected filter, the selected thumbnail, the checked swatch), and its deep shade carries the one primary action in a view. It never fills an area larger than a control or a tile. Motion is short and ease-out: a panel lifts two pixels, an arrow slides four, nothing bounces.\n\nThe system rejects the industrial parts-catalogue look (heavy blue, dense spec grids, busy chrome) and the dark tech/gamer neon look. It is light only; there is no dark theme.",
+        "keyCharacteristics": [
+            "Light neutral ground, white sign panels, hairline grey rules.",
+            "One signal colour family, brick red, reserved for the three ways, the primary action and active states: the anchor for marks, its deep shade wherever it carries text.",
+            "Ink-black Schibsted Grotesk for headings, sign text, labels and prices; Inter for running text.",
+            "Three pictograms (download, file box, printer) in rounded tiles as the recurring signature, lit where a way exists and greyed where it does not.",
+            "Flat at rest; a soft ink shadow and a 2px lift only on hover of a clickable panel.",
+            "One ink focus ring everywhere."
+        ],
+        "rules": [
+            {
+                "name": "The One Signal Rule",
+                "body": "One brick family marks exactly three things: the three ways, the primary action, and the active state. One brick-filled button per view; any other strong action uses the ink button.",
+                "section": "colors"
+            },
+            {
+                "name": "The Marks-And-Words Rule",
+                "body": "The anchor brick (#C05C45) is for marks: pictogram tiles, bars, borders, rings. Wherever brick carries words (a button label, a badge, link text), it is Brick Deep, with Brick Deeper for hover.",
+                "section": "colors"
+            },
+            {
+                "name": "The Tile-Scale Rule",
+                "body": "Signal fills stay at control or tile scale (at most a 48px pictogram or a button). No signal banners, bands, section backgrounds or large blocks.",
+                "section": "colors"
+            },
+            {
+                "name": "The Faint-Is-Decoration Rule",
+                "body": "Faint Ink is for glyphs that carry no information on their own and for disabled states. Anything a person has to read uses Soft Ink or Ink.",
+                "section": "colors"
+            },
+            {
+                "name": "The Sign Face Rule",
+                "body": "If it would be painted on a station sign (a heading, a way name, a button, a price, a count), it is set in Schibsted Grotesk. Sentences people read are set in Inter.",
+                "section": "typography"
+            },
+            {
+                "name": "The Sentence Case Rule",
+                "body": "No uppercase, no letter-spaced small caps, no eyebrow labels above headings. Hierarchy comes from size and weight in sentence case.",
+                "section": "typography"
+            },
+            {
+                "name": "The Flat-At-Rest Rule",
+                "body": "Nothing casts a shadow at rest. A shadow is the answer to a pointer, soft and ink-tinted, spread negative so it pools under the panel; never a hard or offset shadow.",
+                "section": "elevation"
+            }
+        ],
+        "dos": [
+            "Do show all three ways on every product card in the fixed order Free file, File to buy, Print, lit in Station Brick where offered and greyed where not.",
+            "Do keep one brick-filled button per view and use the ink button for any other strong action.",
+            "Do use #C05C45 for marks (pictograms, bars, borders, rings) and Brick Deep wherever brick carries text.",
+            "Do set headings, way names, buttons, labels and prices in Schibsted Grotesk, sentence case, with negative tracking at heading sizes.",
+            "Do put every storefront page in the 84rem container with 16px / 24px gutters and separate sections with a Hairline rule and space.",
+            "Do keep panels flat at rest; on hover a clickable panel may lift 2px with the soft ink shadow, 200ms ease-out-quart, and drop the lift under reduced motion.",
+            "Do place product photos on Photo Grey in a 4:3 frame.",
+            "Do keep text on any fill at 4.5:1 or better (WCAG 2.2 AA is the product target)."
+        ],
+        "donts": [
+            "Don't put text, white or otherwise, on #C05C45; it measures 4.3:1.",
+            "Don't use the brick family for large areas: no red banners, section backgrounds or full-width bands.",
+            "Don't add a second accent hue; status and errors use Fault Red only where something is actually wrong.",
+            "Don't use uppercase labels, eyebrows or kickers above headings.",
+            "Don't use hard or offset shadows, glows, gradients or dark neon surfaces.",
+            "Don't set readable text in Faint Ink, including placeholders.",
+            "Don't fill the home page with rows of thumbnails: one row per section, no model shown twice.",
+            "Don't use colour alone for a choice: swatches and pictograms are always named in text."
+        ]
+    }
+}

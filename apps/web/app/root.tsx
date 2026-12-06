@@ -31,6 +31,7 @@ import type { Route } from './+types/root';
 // Served from this site rather than Google Fonts, so no visitor data goes to Google.
 import '@fontsource-variable/inter/opsz.css';
 import '@fontsource-variable/inter/opsz-italic.css';
+import '@fontsource-variable/schibsted-grotesk/wght.css';
 import './app.css';
 
 // Clerk reads the session cookie on every request; rootAuthLoader passes the auth state to the browser.
@@ -107,8 +108,8 @@ function NavigationProgress() {
     const navigation = useNavigation();
     if (navigation.state === 'idle') return null;
     return (
-        <div className='fixed inset-x-0 top-0 z-[60] h-0.5 overflow-hidden bg-primary/20' aria-hidden>
-            <div className='nav-progress h-full w-1/3 bg-primary' />
+        <div className='fixed inset-x-0 top-0 z-[60] h-1 overflow-hidden bg-wall-shade/30' aria-hidden>
+            <div className='nav-progress h-full w-1/3 bg-tape' />
         </div>
     );
 }
@@ -145,8 +146,8 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
     return (
         <>
             <SiteHeader />
-            <main className='mx-auto flex w-full max-w-7xl flex-1 flex-col items-start gap-4 px-4 py-16'>
-                <h1 className='text-3xl font-bold'>{title}</h1>
+            <main className='mx-auto flex w-full max-w-[84rem] flex-1 flex-col items-start gap-4 px-4 py-16 md:px-6'>
+                <h1 className='text-[2.25rem] leading-tight font-bold tracking-[-0.03em]'>{title}</h1>
                 <p className='text-muted-foreground'>{details}</p>
                 <Button asChild variant='outline'>
                     <Link to='/'>Back to home</Link>

@@ -25,7 +25,7 @@ export function ProductGallery({ images, title, preview }: ProductGalleryProps) 
 
     return (
         <div className='flex flex-col gap-3'>
-            <div className='relative aspect-[4/3] overflow-hidden rounded-lg border bg-muted'>
+            <div className='relative aspect-[4/3] overflow-hidden rounded-lg border border-rule bg-photo'>
                 {show3d ? (
                     <LazyModelViewer url={preview.url} title={title} />
                 ) : current ? (
@@ -68,8 +68,10 @@ export function ProductGallery({ images, title, preview }: ProductGalleryProps) 
                                 aria-label={`Show image ${index + 1}: ${image.alt}`}
                                 aria-pressed={index === selected}
                                 className={cn(
-                                    'block overflow-hidden rounded-md border-2 transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none',
-                                    index === selected ? 'border-primary' : 'border-transparent hover:border-border',
+                                    'block overflow-hidden rounded-md border-2 bg-photo transition-colors',
+                                    index === selected
+                                        ? 'border-signal'
+                                        : 'border-transparent hover:border-rule-strong',
                                 )}
                             >
                                 <img
@@ -104,8 +106,10 @@ function ViewButton({
             onClick={onClick}
             aria-pressed={active}
             className={cn(
-                'inline-flex items-center gap-2 rounded-md border px-3 py-1.5 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none',
-                active ? 'border-primary bg-primary text-primary-foreground' : 'hover:bg-muted',
+                'inline-flex h-9 items-center gap-2 rounded-md border px-3 font-sign text-sm font-semibold transition-colors',
+                active
+                    ? 'border-ink bg-ink text-white'
+                    : 'border-rule-strong bg-panel text-ink-soft hover:border-ink-soft hover:text-ink',
             )}
         >
             {children}

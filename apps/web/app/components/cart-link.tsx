@@ -8,12 +8,12 @@ export function CartLink({ count }: { count: number }) {
         <Link
             to='/cart'
             aria-label={label}
-            className='relative rounded-md p-2 text-muted-foreground transition-colors hover:text-foreground'
+            className='relative rounded-md p-2 text-ink transition-colors hover:bg-secondary'
         >
             <ShoppingCart className='size-5' aria-hidden />
             {count > 0 && (
                 <span
-                    className='absolute -top-0.5 -right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[0.625rem] leading-none font-semibold text-primary-foreground tabular-nums'
+                    className='absolute -top-0.5 -right-1 flex h-[1.125rem] min-w-[1.125rem] items-center justify-center rounded-full bg-ink px-1 font-sign text-[0.6875rem] leading-none font-bold text-white tabular-nums'
                     aria-hidden
                 >
                     {count}

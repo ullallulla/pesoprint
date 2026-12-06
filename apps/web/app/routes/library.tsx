@@ -24,10 +24,12 @@ export async function loader(args: Route.LoaderArgs) {
 export default function LibraryPage({ loaderData }: Route.ComponentProps) {
     const { items } = loaderData;
     return (
-        <main className='mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6 px-4 py-10'>
+        <main className='mx-auto flex w-full max-w-[84rem] flex-1 flex-col gap-6 px-4 py-10 md:px-6 *:max-w-3xl'>
             {items === null ? (
                 <>
-                    <h1 className='text-3xl font-bold tracking-tight'>Sign in to see your library</h1>
+                    <h1 className='text-[2.25rem] leading-tight font-bold tracking-[-0.03em]'>
+                        Sign in to see your library
+                    </h1>
                     <p className='text-muted-foreground'>The models you buy are kept here, ready to download.</p>
                     <SignInButton mode='modal'>
                         <Button className='self-start'>Sign in</Button>
@@ -36,7 +38,7 @@ export default function LibraryPage({ loaderData }: Route.ComponentProps) {
             ) : (
                 <>
                     <div className='flex flex-col gap-2'>
-                        <h1 className='text-3xl font-bold tracking-tight'>Your library</h1>
+                        <h1 className='text-[2.25rem] leading-tight font-bold tracking-[-0.03em]'>Your library</h1>
                         <p className='text-muted-foreground'>
                             The models you&apos;ve bought. Download them as often as you like.
                         </p>
@@ -75,10 +77,10 @@ function LibraryEntry({ item }: { item: LibraryItem }) {
             <Box className='size-6' />
         </div>
     );
-    const thumbnailClass = 'aspect-[4/3] w-24 shrink-0 overflow-hidden rounded-md bg-muted';
+    const thumbnailClass = 'aspect-[4/3] w-24 shrink-0 overflow-hidden rounded-md bg-photo';
 
     return (
-        <li className='flex flex-col gap-4 rounded-lg border p-4 sm:flex-row'>
+        <li className='flex flex-col gap-4 panel p-4 sm:flex-row'>
             {/* An archived model has no page to link to, but its files are still the buyer's. */}
             {item.listed ? (
                 <Link to={`/models/${item.slug}`} tabIndex={-1} aria-hidden className={thumbnailClass}>

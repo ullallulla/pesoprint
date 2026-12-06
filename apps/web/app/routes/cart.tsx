@@ -70,11 +70,11 @@ export default function Cart({ loaderData }: Route.ComponentProps) {
     const empty = !quote || quote.lines.length === 0;
 
     return (
-        <main className='mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 px-4 py-10'>
-            <h1 className='text-3xl font-bold tracking-tight'>Your cart</h1>
+        <main className='mx-auto flex w-full max-w-[84rem] flex-1 flex-col gap-6 px-4 py-10 md:px-6 *:max-w-5xl'>
+            <h1 className='text-[2.25rem] leading-tight font-bold tracking-[-0.03em]'>Your cart</h1>
 
             {removed.length > 0 && (
-                <div className='rounded-lg border bg-muted/50 p-4 text-sm'>
+                <div className='panel p-4 text-sm'>
                     <ul className='flex flex-col gap-1'>
                         {removed.map((item) => (
                             <li key={cartItemKey(item)}>{removalMessage(item)}</li>
@@ -131,7 +131,7 @@ function CartRow({ line }: { line: CartLine }) {
                 to={`/models/${line.slug}`}
                 tabIndex={-1}
                 aria-hidden
-                className='aspect-[4/3] w-24 shrink-0 overflow-hidden rounded-md bg-muted'
+                className='aspect-[4/3] w-24 shrink-0 overflow-hidden rounded-md bg-photo'
             >
                 {line.cover ? (
                     <img
@@ -241,7 +241,7 @@ function QuantityForm({ line, busy }: { line: CartLine; busy: boolean }) {
 function Summary({ quote }: { quote: CartQuote }) {
     const count = quote.lines.reduce((sum, line) => sum + line.quantity, 0);
     return (
-        <aside aria-labelledby='summary-heading' className='flex flex-col gap-4 rounded-lg border p-5'>
+        <aside aria-labelledby='summary-heading' className='flex flex-col gap-4 panel p-5'>
             <h2 id='summary-heading' className='font-semibold'>
                 Summary
             </h2>

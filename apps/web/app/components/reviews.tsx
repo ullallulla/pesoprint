@@ -101,7 +101,7 @@ function ReviewBody({ review, author }: { review: Review; author?: string }) {
 function YourReview({ mine }: { mine: MyReview | null }) {
     if (mine === null) {
         return (
-            <div className='flex flex-wrap items-center justify-between gap-3 rounded-lg border p-4'>
+            <div className='flex flex-wrap items-center justify-between gap-3 panel p-4'>
                 <p className='text-sm'>Have this model? Sign in to review it.</p>
                 <SignInButton mode='modal'>
                     <Button variant='outline' size='sm'>
@@ -116,7 +116,7 @@ function YourReview({ mine }: { mine: MyReview | null }) {
     if (!review) {
         if (!eligible) return null;
         return (
-            <div className='flex flex-col gap-3 rounded-lg border p-4'>
+            <div className='flex flex-col gap-3 panel p-4'>
                 <h3 className='font-medium'>Write a review</h3>
                 <ReviewForm />
             </div>
@@ -124,7 +124,7 @@ function YourReview({ mine }: { mine: MyReview | null }) {
     }
 
     return (
-        <div className='flex flex-col gap-3 rounded-lg border p-4'>
+        <div className='flex flex-col gap-3 panel p-4'>
             <h3 className='text-sm font-medium text-muted-foreground'>Your review</h3>
             {review.hidden && (
                 <p className='flex items-start gap-2 rounded-md bg-muted p-3 text-sm'>

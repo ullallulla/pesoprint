@@ -13,7 +13,7 @@ import {
 } from '@app/shared';
 import { getAuth } from '@clerk/react-router/server';
 import { cn } from 'cn';
-import { Check, Download, FileBox, Library, Printer, ShoppingCart } from 'lucide-react';
+import { Check, ShoppingCart } from 'lucide-react';
 import { useState } from 'react';
 import { data, Link, redirect, useFetcher } from 'react-router';
 
@@ -27,6 +27,7 @@ import { RatingLine } from '~/components/rating-stars';
 import { ReviewsSection } from '~/components/reviews';
 import { Button } from '~/components/ui/button';
 import { Input } from '~/components/ui/input';
+import { Pictogram, WAYS, type WayKind } from '~/components/ways';
 import { track } from '~/lib/analytics';
 import { ApiRequestError } from '~/lib/api.server';
 import { addToCart, cartChanged, isInCart, readCart } from '~/lib/cart.server';
@@ -176,16 +177,20 @@ export default function Product({ loaderData }: Route.ComponentProps) {
     ];
 
     return (
-        <main className='mx-auto flex w-full max-w-7xl flex-1 flex-col gap-8 px-4 py-10'>
+        <main className='mx-auto flex w-full max-w-[84rem] flex-1 flex-col gap-8 px-4 py-10 md:px-6'>
             <Breadcrumbs items={crumbs} />
 
-            <div className='grid gap-10 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]'>
-                <ProductGallery images={product.images} title={product.title} preview={product.preview} />
+            <div className='grid items-start gap-8 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] lg:gap-12'>
+                <div className='lg:sticky lg:top-24'>
+                    <ProductGallery images={product.images} title={product.title} preview={product.preview} />
+                </div>
 
                 <div className='flex flex-col gap-6'>
                     <div className='flex items-start justify-between gap-4'>
                         <div className='flex flex-col gap-2'>
-                            <h1 className='text-3xl font-bold tracking-tight'>{product.title}</h1>
+                            <h1 className='text-[clamp(2rem,3.4vw,2.75rem)] leading-[1.05] font-bold tracking-[-0.03em]'>
+                                {product.title}
+                            </h1>
                             {product.rating && (
                                 <a href='#reviews' className='self-start rounded-sm hover:underline'>
                                     <RatingLine rating={product.rating} />
@@ -200,8 +205,8 @@ export default function Product({ loaderData }: Route.ComponentProps) {
             </div>
 
             {product.description && (
-                <section aria-labelledby='about-heading' className='max-w-3xl'>
-                    <h2 id='about-heading' className='text-xl font-semibold'>
+                <section aria-labelledby='about-heading' className='max-w-3xl border-t border-rule pt-10'>
+                    <h2 id='about-heading' className='text-2xl font-bold tracking-[-0.02em]'>
                         About this model
                     </h2>
                     <div className='mt-3'>
@@ -233,8 +238,8 @@ function GetThisModel({
     owned: LibraryItem | null;
 }) {
     return (
-        <section aria-labelledby='get-heading' className='flex flex-col gap-3 rounded-lg border p-5'>
-            <h2 id='get-heading' className='text-sm font-medium text-muted-foreground'>
+        <section aria-labelledby='get-heading' className='flex flex-col gap-3'>
+            <h2 id='get-heading' className='font-sign text-sm font-semibold text-ink-soft'>
                 Get this model
             </h2>
             {isFreeDownload(product) && <FreeDownload product={product} />}
@@ -246,8 +251,55 @@ function GetThisModel({
             {offersPrint(product) && product.printOptions.length > 0 && (
                 <OrderPrint product={product} inCart={printsInCart} />
             )}
-            <p className='text-xs text-muted-foreground'>Prices include VAT.</p>
+            <NotOffered product={product} owned={owned !== null} />
+            <p className='text-xs text-ink-soft'>Prices include VAT.</p>
         </section>
+    );
+}
+
+/** One way to get the model, as a sign: pictogram, name line, a note under it, then what you can do. */
+function WaySign({
+    kind,
+    title,
+    note,
+    children,
+}: {
+    kind: WayKind;
+    title: React.ReactNode;
+    note: React.ReactNode;
+    children: React.ReactNode;
+}) {
+    return (
+        <div className='panel flex flex-col gap-4 p-4 md:p-5'>
+            <div className='flex items-start gap-3'>
+                <Pictogram kind={kind} className='size-9 rounded-md' />
+                <div className='min-w-0 flex-1'>
+                    <p className='font-sign text-lg leading-tight font-bold tracking-[-0.01em]'>{title}</p>
+                    <p className='mt-0.5 text-sm text-ink-soft'>{note}</p>
+                </div>
+            </div>
+            {children}
+        </div>
+    );
+}
+
+/** The ways this model doesn't come in, named and greyed, so nobody has to guess. */
+function NotOffered({ product, owned }: { product: CatalogProduct; owned: boolean }) {
+    const missing: WayKind[] = [];
+    if (!isFreeDownload(product)) missing.push('free');
+    if (!isPaidFile(product) && !owned) missing.push('file');
+    if (!(offersPrint(product) && product.printOptions.length > 0)) missing.push('print');
+    if (missing.length === 0) return null;
+    return (
+        <p className='flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-ink-soft'>
+            <span>Not offered for this model:</span>
+            {missing.map((kind) => (
+                <span key={kind} className='inline-flex items-center gap-1.5'>
+                    <Pictogram kind={kind} off className='size-5' />
+                    {WAYS[kind].name}
+                </span>
+            ))}
+        </p>
     );
 }
 
@@ -259,26 +311,23 @@ function BuyFile({ product, inCart }: { product: CatalogProduct; inCart: boolean
     const error = fetcher.state === 'idle' ? fetcher.data?.error : null;
 
     return (
-        <div className='flex flex-col gap-2'>
-            <div className='flex flex-wrap items-center justify-between gap-3'>
-                <div>
-                    <p className='flex items-center gap-2 font-medium [&_svg]:size-4'>
-                        <FileBox aria-hidden />
-                        Model file · {formatPrice(product.digitalPriceCents!)}
-                    </p>
-                    <p className='text-sm text-muted-foreground'>
-                        {added ? (
-                            <span className='inline-flex items-center gap-1'>
-                                <Check className='size-4' aria-hidden />
-                                In your cart
-                            </span>
-                        ) : (
-                            'Download it as often as you like once bought.'
-                        )}
-                    </p>
-                </div>
+        <WaySign
+            kind='file'
+            title={<>Model file · {formatPrice(product.digitalPriceCents!)}</>}
+            note={
+                added ? (
+                    <span className='inline-flex items-center gap-1'>
+                        <Check className='size-4' aria-hidden />
+                        In your cart
+                    </span>
+                ) : (
+                    'Download it as often as you like once bought.'
+                )
+            }
+        >
+            <div className='flex flex-col gap-2'>
                 {added ? (
-                    <Button asChild variant='outline'>
+                    <Button asChild variant='outline' className='self-start'>
                         <Link to='/cart'>
                             <ShoppingCart aria-hidden />
                             View cart
@@ -302,13 +351,13 @@ function BuyFile({ product, inCart }: { product: CatalogProduct; inCart: boolean
                         </Button>
                     </fetcher.Form>
                 )}
+                {error && (
+                    <p role='alert' className='text-sm text-destructive'>
+                        {error}
+                    </p>
+                )}
             </div>
-            {error && (
-                <p role='alert' className='text-sm text-destructive'>
-                    {error}
-                </p>
-            )}
-        </div>
+        </WaySign>
     );
 }
 
@@ -325,28 +374,27 @@ const trackDownload = (product: CatalogProduct) => (file: DownloadableFile) =>
 /** A model the visitor bought: its files to download instead of "Add to cart". */
 function OwnedFile({ product, owned }: { product: CatalogProduct; owned: LibraryItem }) {
     return (
-        <div className='flex flex-col gap-2'>
-            <div>
-                <p className='flex items-center gap-2 font-medium [&_svg]:size-4'>
-                    <Library aria-hidden />
-                    In your library
-                </p>
-                <p className='text-sm text-muted-foreground'>
+        <WaySign
+            kind='file'
+            title='In your library'
+            note={
+                <>
                     You own this model. Download it as often as you like, or find it any time in{' '}
-                    <Link to='/library' className='underline underline-offset-4 hover:text-foreground'>
+                    <Link to='/library' className='underline underline-offset-4 hover:text-ink'>
                         your library
                     </Link>
                     .
-                </p>
-            </div>
+                </>
+            }
+        >
             {owned.files.length === 0 ? (
-                <p className='text-sm text-muted-foreground'>
+                <p className='text-sm text-ink-soft'>
                     This model has no files right now. Contact us and we&apos;ll sort it out.
                 </p>
             ) : (
                 <FileDownloads slug={product.slug} files={owned.files} onDownload={trackDownload(product)} />
             )}
-        </div>
+        </WaySign>
     );
 }
 
@@ -354,19 +402,18 @@ function OwnedFile({ product, owned }: { product: CatalogProduct; owned: Library
 function FreeDownload({ product }: { product: CatalogProduct }) {
     const count = product.downloadCount;
     return (
-        <div className='flex flex-col gap-2'>
-            <div>
-                <p className='flex items-center gap-2 font-medium [&_svg]:size-4'>
-                    <Download aria-hidden />
-                    Free download
-                </p>
-                <p className='text-sm text-muted-foreground'>
+        <WaySign
+            kind='free'
+            title='Free download'
+            note={
+                <>
                     No account needed.
                     {count > 0 && ` Downloaded ${count.toLocaleString('en-IE')} ${count === 1 ? 'time' : 'times'}.`}
-                </p>
-            </div>
+                </>
+            }
+        >
             <FileDownloads slug={product.slug} files={product.files} onDownload={trackDownload(product)} />
-        </div>
+        </WaySign>
     );
 }
 
@@ -425,29 +472,25 @@ function OrderPrint({ product, inCart }: { product: CatalogProduct; inCart: numb
     const chosen = material && [material.name, colour?.name].filter(Boolean).join(', ');
 
     return (
-        <div className='flex flex-col gap-3'>
-            <div>
-                <p className='flex items-center gap-2 font-medium [&_svg]:size-4'>
-                    <Printer aria-hidden />
-                    Printed for you · from {formatPrice(product.printBasePriceCents!)}
-                </p>
-                <p className='text-sm text-muted-foreground'>
-                    {inCart > 0 ? (
-                        <span className='inline-flex items-center gap-1'>
-                            <Check className='size-4' aria-hidden />
-                            {inCart} in your cart ·{' '}
-                            <Link to='/cart' className='underline underline-offset-4 hover:text-foreground'>
-                                View cart
-                            </Link>
-                        </span>
-                    ) : choosesColour ? (
-                        'Printed to order in the material and colour you choose.'
-                    ) : (
-                        'Printed to order in the material you choose.'
-                    )}
-                </p>
-            </div>
-
+        <WaySign
+            kind='print'
+            title={<>Printed for you · from {formatPrice(product.printBasePriceCents!)}</>}
+            note={
+                inCart > 0 ? (
+                    <span className='inline-flex items-center gap-1'>
+                        <Check className='size-4' aria-hidden />
+                        {inCart} in your cart ·{' '}
+                        <Link to='/cart' className='underline underline-offset-4 hover:text-ink'>
+                            View cart
+                        </Link>
+                    </span>
+                ) : choosesColour ? (
+                    'Printed to order in the material and colour you choose.'
+                ) : (
+                    'Printed to order in the material you choose.'
+                )
+            }
+        >
             <fetcher.Form
                 method='post'
                 className='flex flex-col gap-4'
@@ -479,7 +522,7 @@ function OrderPrint({ product, inCart }: { product: CatalogProduct; inCart: numb
                 }
             >
                 <fieldset className='flex flex-col gap-2'>
-                    <legend className='mb-2 text-sm font-medium'>Material</legend>
+                    <legend className='mb-2 font-sign text-sm font-semibold'>Material</legend>
                     {materials.map((option) => {
                         // With colour options, a material that can print none of them can't be chosen.
                         const usable = !choosesColour || colours.some((entry) => inMaterial(entry, option.materialId));
@@ -487,7 +530,7 @@ function OrderPrint({ product, inCart }: { product: CatalogProduct; inCart: numb
                             <label
                                 key={option.materialId}
                                 className={cn(
-                                    'flex items-start gap-3 rounded-md border p-3 has-checked:border-primary has-checked:bg-primary/5 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring',
+                                    'flex items-start gap-3 rounded-md border border-rule-strong p-3 transition-colors hover:border-ink-soft has-checked:border-signal has-checked:bg-signal-soft has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink',
                                     usable ? 'cursor-pointer' : 'cursor-not-allowed opacity-50',
                                 )}
                             >
@@ -522,7 +565,7 @@ function OrderPrint({ product, inCart }: { product: CatalogProduct; inCart: numb
 
                 {choosesColour ? (
                     <fieldset className='flex flex-col gap-2'>
-                        <legend className='mb-2 text-sm font-medium'>
+                        <legend className='mb-2 font-sign text-sm font-semibold'>
                             Colour
                             {material && <span className='font-normal text-muted-foreground'> in {material.name}</span>}
                         </legend>
@@ -547,12 +590,12 @@ function OrderPrint({ product, inCart }: { product: CatalogProduct; inCart: numb
                                         />
                                         <ColourSwatch
                                             colours={option.colours}
-                                            className='block size-8 border-2 border-background shadow-[0_0_0_1px_var(--color-border)] peer-checked:shadow-[0_0_0_2px_var(--color-primary)] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ring peer-disabled:opacity-40'
+                                            className='block size-9 border-[3px] border-panel shadow-[0_0_0_1px_var(--color-rule-strong)] peer-checked:shadow-[0_0_0_2px_var(--color-signal)] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink peer-disabled:opacity-40'
                                         />
                                         {!inStock && (
                                             <span
                                                 aria-hidden
-                                                className='pointer-events-none absolute top-1/2 left-0 h-0.5 w-8 -rotate-45 bg-foreground/60'
+                                                className='pointer-events-none absolute top-1/2 left-0 h-0.5 w-9 -rotate-45 bg-ink/60'
                                             />
                                         )}
                                         <span className='sr-only'>
@@ -584,7 +627,7 @@ function OrderPrint({ product, inCart }: { product: CatalogProduct; inCart: numb
 
                 <div className='flex flex-wrap items-end gap-3'>
                     <div className='flex flex-col gap-1.5'>
-                        <label htmlFor='print-quantity' className='text-sm font-medium'>
+                        <label htmlFor='print-quantity' className='font-sign text-sm font-semibold'>
                             Copies
                         </label>
                         <Input
@@ -618,14 +661,14 @@ function OrderPrint({ product, inCart }: { product: CatalogProduct; inCart: numb
                     </p>
                 )}
             </fetcher.Form>
-        </div>
+        </WaySign>
     );
 }
 
 function Details({ product }: { product: CatalogProduct }) {
     const license = product.license ? LICENSES[product.license] : null;
     return (
-        <dl className='grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 text-sm'>
+        <dl className='grid grid-cols-[auto_1fr] gap-x-6 gap-y-2.5 border-t border-rule pt-5 text-sm'>
             {product.size && (
                 <>
                     <dt className='text-muted-foreground'>Printed size</dt>

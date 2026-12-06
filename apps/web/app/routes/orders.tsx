@@ -31,10 +31,12 @@ export async function loader(args: Route.LoaderArgs) {
 export default function OrdersPage({ loaderData }: Route.ComponentProps) {
     const { list } = loaderData;
     return (
-        <main className='mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6 px-4 py-10'>
+        <main className='mx-auto flex w-full max-w-[84rem] flex-1 flex-col gap-6 px-4 py-10 md:px-6 *:max-w-3xl'>
             {list === null ? (
                 <>
-                    <h1 className='text-3xl font-bold tracking-tight'>Sign in to see your orders</h1>
+                    <h1 className='text-[2.25rem] leading-tight font-bold tracking-[-0.03em]'>
+                        Sign in to see your orders
+                    </h1>
                     <p className='text-muted-foreground'>Follow your prints from the printer to your door.</p>
                     <SignInButton mode='modal'>
                         <Button className='self-start'>Sign in</Button>
@@ -43,7 +45,7 @@ export default function OrdersPage({ loaderData }: Route.ComponentProps) {
             ) : (
                 <>
                     <div className='flex flex-col gap-2'>
-                        <h1 className='text-3xl font-bold tracking-tight'>Your orders</h1>
+                        <h1 className='text-[2.25rem] leading-tight font-bold tracking-[-0.03em]'>Your orders</h1>
                         <p className='text-muted-foreground'>
                             Everything you&apos;ve bought, newest first. Prints show where they&apos;ve got to, with the
                             tracking number once they&apos;re on their way.
@@ -80,7 +82,7 @@ function OrderCard({ order }: { order: OrderSummary }) {
 
     return (
         <li>
-            <article aria-labelledby={headingId} className='flex flex-col gap-4 rounded-lg border p-4'>
+            <article aria-labelledby={headingId} className='flex flex-col gap-4 panel p-4'>
                 <div className='flex flex-wrap items-start justify-between gap-2'>
                     <div className='flex flex-col gap-0.5'>
                         <h2 id={headingId} className='font-medium'>

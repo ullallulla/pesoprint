@@ -62,10 +62,10 @@ export default function Category({ loaderData }: Route.ComponentProps) {
     ];
 
     return (
-        <main className='mx-auto flex w-full max-w-7xl flex-1 flex-col gap-8 px-4 py-10'>
+        <main className='mx-auto flex w-full max-w-[84rem] flex-1 flex-col gap-8 px-4 py-10 md:px-6'>
             <div className='space-y-3'>
                 <Breadcrumbs items={crumbs} />
-                <h1 className='text-3xl font-bold tracking-tight'>{category.name}</h1>
+                <h1 className='text-[2.25rem] leading-tight font-bold tracking-[-0.03em]'>{category.name}</h1>
                 {category.description && <p className='max-w-2xl text-muted-foreground'>{category.description}</p>}
             </div>
 

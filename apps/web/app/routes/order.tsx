@@ -59,7 +59,7 @@ export async function loader(args: Route.LoaderArgs) {
 export default function OrderPage({ loaderData }: Route.ComponentProps) {
     const { order } = loaderData;
     return (
-        <main className='mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 px-4 py-10'>
+        <main className='mx-auto flex w-full max-w-[84rem] flex-1 flex-col gap-6 px-4 py-10 md:px-6 *:max-w-2xl'>
             {!order ? (
                 <SignInFirst />
             ) : isPaidStatus(order.status) ? (
@@ -76,7 +76,7 @@ export default function OrderPage({ loaderData }: Route.ComponentProps) {
 function SignInFirst() {
     return (
         <>
-            <h1 className='text-3xl font-bold tracking-tight'>Sign in to see your order</h1>
+            <h1 className='text-[2.25rem] leading-tight font-bold tracking-[-0.03em]'>Sign in to see your order</h1>
             <SignInButton mode='modal'>
                 <Button className='self-start'>Sign in</Button>
             </SignInButton>
@@ -107,7 +107,7 @@ function Paid({ order }: { order: Order & { status: PaidOrderStatus } }) {
                     <ArrowLeft className='size-4' aria-hidden />
                     Your orders
                 </Link>
-                <h1 className='flex items-center gap-3 text-3xl font-bold tracking-tight'>
+                <h1 className='flex items-center gap-3 text-[2.25rem] leading-tight font-bold tracking-[-0.03em]'>
                     {order.status === 'paid' && <CircleCheck className='size-8 text-primary' aria-hidden />}
                     {HEADINGS[order.status]}
                 </h1>
@@ -125,7 +125,7 @@ function Paid({ order }: { order: Order & { status: PaidOrderStatus } }) {
             </div>
 
             {order.parcelSize && (
-                <section aria-label='Delivery' className='flex flex-col gap-4 rounded-lg border p-4'>
+                <section aria-label='Delivery' className='flex flex-col gap-4 panel p-4'>
                     <OrderProgress status={order.status} />
                     <Shipment
                         carrier={order.carrier}
@@ -138,7 +138,7 @@ function Paid({ order }: { order: Order & { status: PaidOrderStatus } }) {
 
             <ul className='flex flex-col gap-4'>
                 {order.items.map((item, index) => (
-                    <li key={index} className='flex flex-col gap-2 rounded-lg border p-4'>
+                    <li key={index} className='flex flex-col gap-2 panel p-4'>
                         <div className='flex items-start justify-between gap-4'>
                             <Link to={`/models/${item.slug}`} className='font-medium hover:underline'>
                                 {item.quantity > 1 && `${item.quantity} × `}
@@ -182,7 +182,7 @@ function Paid({ order }: { order: Order & { status: PaidOrderStatus } }) {
 
 function ShipsTo({ address }: { address: ShippingAddress }) {
     return (
-        <section aria-labelledby='ships-to-heading' className='flex flex-col gap-1 rounded-lg border p-4 text-sm'>
+        <section aria-labelledby='ships-to-heading' className='flex flex-col gap-1 panel p-4 text-sm'>
             <h2 id='ships-to-heading' className='font-medium'>
                 Ships to
             </h2>
@@ -251,7 +251,9 @@ function Pending() {
 
     return slow ? (
         <>
-            <h1 className='text-3xl font-bold tracking-tight'>Your payment is still being processed</h1>
+            <h1 className='text-[2.25rem] leading-tight font-bold tracking-[-0.03em]'>
+                Your payment is still being processed
+            </h1>
             <p className='text-muted-foreground'>
                 Some payment methods take longer to confirm. You can leave this page: come back to it later, and it will
                 show your order once the payment has gone through.
@@ -269,7 +271,7 @@ function Pending() {
         </>
     ) : (
         <>
-            <h1 className='flex items-center gap-3 text-3xl font-bold tracking-tight'>
+            <h1 className='flex items-center gap-3 text-[2.25rem] leading-tight font-bold tracking-[-0.03em]'>
                 <LoaderCircle className='size-7 animate-spin text-muted-foreground' aria-hidden />
                 Confirming your payment
             </h1>
@@ -282,7 +284,7 @@ function NotPaid({ order }: { order: Order }) {
     const refunded = order.status === 'refunded';
     return (
         <>
-            <h1 className='text-3xl font-bold tracking-tight'>
+            <h1 className='text-[2.25rem] leading-tight font-bold tracking-[-0.03em]'>
                 {refunded ? 'This order was refunded' : 'The payment didn’t go through'}
             </h1>
             <p className='text-muted-foreground'>

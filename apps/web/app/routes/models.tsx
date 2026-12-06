@@ -36,10 +36,10 @@ export const meta: Route.MetaFunction = ({ loaderData }) =>
 export default function Models({ loaderData }: Route.ComponentProps) {
     const { list, params } = loaderData;
     return (
-        <main className='mx-auto flex w-full max-w-7xl flex-1 flex-col gap-8 px-4 py-10'>
+        <main className='mx-auto flex w-full max-w-[84rem] flex-1 flex-col gap-8 px-4 py-10 md:px-6'>
             <div className='space-y-3'>
                 <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Models' }]} />
-                <h1 className='text-3xl font-bold tracking-tight'>
+                <h1 className='text-[2.25rem] leading-tight font-bold tracking-[-0.03em]'>
                     {params.q ? `Results for “${params.q}”` : 'All models'}
                 </h1>
             </div>

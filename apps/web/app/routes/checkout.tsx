@@ -72,9 +72,9 @@ export default function Checkout({ loaderData, actionData }: Route.ComponentProp
     const paying = navigation.state !== 'idle' && navigation.formAction === '/checkout';
 
     return (
-        <main className='mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 px-4 py-10'>
+        <main className='mx-auto flex w-full max-w-[84rem] flex-1 flex-col gap-6 px-4 py-10 md:px-6 *:max-w-2xl'>
             <div className='flex flex-col gap-2'>
-                <h1 className='text-3xl font-bold tracking-tight'>Checkout</h1>
+                <h1 className='text-[2.25rem] leading-tight font-bold tracking-[-0.03em]'>Checkout</h1>
                 <p className='text-muted-foreground'>
                     <Link to='/cart' className='underline underline-offset-4 hover:text-foreground'>
                         Back to cart
@@ -103,7 +103,7 @@ export default function Checkout({ loaderData, actionData }: Route.ComponentProp
                     </p>
                 </Form>
             ) : (
-                <div className='flex flex-col gap-3 rounded-lg border p-5'>
+                <div className='flex flex-col gap-3 panel p-5'>
                     <p className='font-medium'>Sign in to pay</p>
                     <p className='text-sm text-muted-foreground'>
                         {hasFiles
@@ -125,7 +125,7 @@ export default function Checkout({ loaderData, actionData }: Route.ComponentProp
  */
 function ImmediateDeliveryConsent({ invalid }: { invalid: boolean }) {
     return (
-        <label className='flex items-start gap-3 rounded-lg border p-4 text-sm'>
+        <label className='flex items-start gap-3 panel p-4 text-sm'>
             <input
                 type='checkbox'
                 name={CONSENT_FIELD}
@@ -145,7 +145,7 @@ function ImmediateDeliveryConsent({ invalid }: { invalid: boolean }) {
 
 function OrderSummary({ quote }: { quote: CartQuote }) {
     return (
-        <section aria-labelledby='summary-heading' className='rounded-lg border p-5'>
+        <section aria-labelledby='summary-heading' className='panel p-5'>
             <h2 id='summary-heading' className='sr-only'>
                 Your order
             </h2>

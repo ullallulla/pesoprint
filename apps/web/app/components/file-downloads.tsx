@@ -26,10 +26,10 @@ export function FileDownloads({
     onDownload?: (file: DownloadableFile) => void;
 }) {
     return (
-        <ul className='flex flex-col gap-2'>
+        <ul className='flex flex-col divide-y divide-rule border-y border-rule'>
             {files.map((file) => (
-                <li key={file.id} className='flex flex-wrap items-center justify-between gap-2'>
-                    <span className='min-w-0 truncate text-sm'>
+                <li key={file.id} className='flex flex-wrap items-center justify-between gap-2 py-2'>
+                    <span className='min-w-0 truncate text-sm tabular-nums'>
                         {file.filename}{' '}
                         <span className='text-muted-foreground'>
                             ({file.format.toUpperCase()}, {formatBytes(file.sizeBytes)})
@@ -38,7 +38,7 @@ export function FileDownloads({
                     <a
                         href={`/models/${slug}/download/${file.id}`}
                         rel='nofollow'
-                        className={buttonVariants({ size: 'sm' })}
+                        className={buttonVariants({ size: 'sm', variant: 'outline' })}
                         aria-label={`Download ${file.filename}`}
                         onClick={onDownload ? () => onDownload(file) : undefined}
                     >

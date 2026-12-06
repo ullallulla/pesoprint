@@ -5,6 +5,7 @@ import { Form, Link, useNavigation, useSubmit } from 'react-router';
 import { Button } from '~/components/ui/button';
 import { Input } from '~/components/ui/input';
 import { catalogSearch, OFFER_LABELS, PAGE_SIZE, SORT_LABELS, type CatalogParams } from '~/lib/catalog-params';
+import { Pictogram, type WayKind } from '~/components/ways';
 import { cn } from '~/lib/utils';
 
 import { Pagination } from './pagination';
@@ -67,14 +68,14 @@ export function CatalogBrowser({ list, params, basePath }: CatalogBrowserProps) 
                         />
                     </div>
                     {params.offer && <input type='hidden' name='offer' value={params.offer} />}
-                    <label className='flex items-center gap-2 text-sm text-muted-foreground'>
+                    <label className='flex items-center gap-2 font-sign text-sm font-semibold text-ink-soft'>
                         Sort
                         <select
                             name='sort'
                             defaultValue={params.sort ?? ''}
                             key={params.sort ?? ''}
                             onChange={(event) => event.currentTarget.form && submitFilters(event.currentTarget.form)}
-                            className='h-9 rounded-md border bg-background px-2 text-sm text-foreground shadow-xs focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none'
+                            className='h-10 cursor-pointer rounded-md border border-rule-strong bg-panel px-3 font-sans text-sm font-normal text-ink transition-colors hover:border-ink-soft'
                         >
                             <option value=''>{SORT_LABELS[defaultSort]}</option>
                             {sorts.map((sort) => (
@@ -88,7 +89,7 @@ export function CatalogBrowser({ list, params, basePath }: CatalogBrowserProps) 
                 </Form>
             </search>
 
-            <div className='flex flex-wrap items-center gap-2'>
+            <div className='flex flex-wrap items-center gap-3'>
                 <nav aria-label='Filter by how the model is offered'>
                     <ul className='flex flex-wrap gap-2'>
                         <li>
@@ -98,14 +99,18 @@ export function CatalogBrowser({ list, params, basePath }: CatalogBrowserProps) 
                         </li>
                         {(Object.keys(OFFER_LABELS) as CatalogOffer[]).map((offer) => (
                             <li key={offer}>
-                                <FilterLink to={href({ offer })} active={params.offer === offer}>
+                                <FilterLink
+                                    to={href({ offer })}
+                                    active={params.offer === offer}
+                                    kind={OFFER_WAY[offer]}
+                                >
                                     {OFFER_LABELS[offer]}
                                 </FilterLink>
                             </li>
                         ))}
                     </ul>
                 </nav>
-                <p className='ml-auto text-sm text-muted-foreground' aria-live='polite'>
+                <p className='ml-auto font-sign text-sm text-ink-soft tabular-nums' aria-live='polite'>
                     {list.total === 1 ? '1 model' : `${list.total} models`}
                     {params.q && <> for “{params.q}”</>}
                 </p>
@@ -128,24 +133,46 @@ export function CatalogBrowser({ list, params, basePath }: CatalogBrowserProps) 
     );
 }
 
-function FilterLink({ to, active, children }: { to: string; active: boolean; children: React.ReactNode }) {
+const OFFER_WAY: Record<CatalogOffer, WayKind> = { free: 'free', paid: 'file', print: 'print' };
+
+function FilterLink({
+    to,
+    active,
+    kind,
+    children,
+}: {
+    to: string;
+    active: boolean;
+    kind?: WayKind;
+    children: React.ReactNode;
+}) {
     return (
-        <Button asChild size='sm' variant={active ? 'default' : 'outline'} className='rounded-full'>
-            <Link to={to} aria-current={active ? 'true' : undefined} preventScrollReset>
-                {children}
-            </Link>
-        </Button>
+        <Link
+            to={to}
+            aria-current={active ? 'true' : undefined}
+            preventScrollReset
+            className={cn(
+                'flex h-10 items-center gap-2 rounded-md border pr-3.5 font-sign text-sm font-semibold transition-colors',
+                kind ? 'pl-2' : 'pl-3.5',
+                active
+                    ? 'border-signal bg-signal-soft text-ink'
+                    : 'border-rule-strong bg-panel text-ink-soft hover:border-ink-soft hover:text-ink',
+            )}
+        >
+            {kind && <Pictogram kind={kind} off={!active} />}
+            {children}
+        </Link>
     );
 }
 
 function EmptyResults({ clearHref, searching }: { clearHref: string; searching: boolean }) {
     return (
-        <div className='flex flex-col items-center gap-3 rounded-lg border border-dashed px-6 py-16 text-center'>
-            <SearchX className='size-8 text-muted-foreground' aria-hidden />
-            <p className='font-medium'>{searching ? 'No models match.' : 'No models here yet.'}</p>
+        <div className='panel flex flex-col items-center gap-3 px-6 py-16 text-center'>
+            <SearchX className='size-8 text-ink-faint' aria-hidden />
+            <p className='font-sign text-lg font-semibold'>{searching ? 'No models match.' : 'No models here yet.'}</p>
             {searching && (
                 <>
-                    <p className='text-sm text-muted-foreground'>Try fewer or different words, or clear the filters.</p>
+                    <p className='text-sm text-ink-soft'>Try fewer or different words, or clear the filters.</p>
                     <Button asChild variant='outline' size='sm'>
                         <Link to={clearHref}>Clear search and filters</Link>
                     </Button>

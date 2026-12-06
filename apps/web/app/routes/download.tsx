@@ -55,8 +55,8 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
             : ["The download couldn't start", 'Something went wrong on our side. Try again in a moment.'];
 
     return (
-        <main className='mx-auto flex w-full max-w-7xl flex-1 flex-col items-start gap-4 px-4 py-16'>
-            <h1 className='text-3xl font-bold'>{title}</h1>
+        <main className='mx-auto flex w-full max-w-[84rem] flex-1 flex-col items-start gap-4 px-4 py-16 md:px-6'>
+            <h1 className='text-[2.25rem] leading-tight font-bold tracking-[-0.03em]'>{title}</h1>
             <p className='text-muted-foreground'>{text}</p>
             <Button asChild variant='outline'>
                 <Link to={slug ? `/models/${slug}` : '/models'}>Back to the model</Link>

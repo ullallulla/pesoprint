@@ -42,10 +42,12 @@ export async function action(args: Route.ActionArgs) {
 export default function FavouritesPage({ loaderData }: Route.ComponentProps) {
     const { items } = loaderData;
     return (
-        <main className='mx-auto flex w-full max-w-7xl flex-1 flex-col gap-6 px-4 py-10'>
+        <main className='mx-auto flex w-full max-w-[84rem] flex-1 flex-col gap-6 px-4 py-10 md:px-6'>
             {items === null ? (
                 <>
-                    <h1 className='text-3xl font-bold tracking-tight'>Sign in to see your favourites</h1>
+                    <h1 className='text-[2.25rem] leading-tight font-bold tracking-[-0.03em]'>
+                        Sign in to see your favourites
+                    </h1>
                     <p className='text-muted-foreground'>Save models with the heart to find them again later.</p>
                     <SignInButton mode='modal'>
                         <Button className='self-start'>Sign in</Button>
@@ -54,7 +56,7 @@ export default function FavouritesPage({ loaderData }: Route.ComponentProps) {
             ) : (
                 <>
                     <div className='flex flex-col gap-2'>
-                        <h1 className='text-3xl font-bold tracking-tight'>Your favourites</h1>
+                        <h1 className='text-[2.25rem] leading-tight font-bold tracking-[-0.03em]'>Your favourites</h1>
                         <p className='text-muted-foreground'>Models you saved, the most recent first.</p>
                     </div>
                     {items.length === 0 ? (
