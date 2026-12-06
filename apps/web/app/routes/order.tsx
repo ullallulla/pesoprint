@@ -59,7 +59,7 @@ export async function loader(args: Route.LoaderArgs) {
 export default function OrderPage({ loaderData }: Route.ComponentProps) {
     const { order } = loaderData;
     return (
-        <main className='mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 px-4 py-10'>
+        <main className='mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 px-4 py-10 sm:px-6'>
             {!order ? (
                 <SignInFirst />
             ) : isPaidStatus(order.status) ? (
@@ -76,7 +76,7 @@ export default function OrderPage({ loaderData }: Route.ComponentProps) {
 function SignInFirst() {
     return (
         <>
-            <h1 className='text-3xl font-bold tracking-tight'>Sign in to see your order</h1>
+            <h1 className='text-3xl font-bold tracking-[-0.025em]'>Sign in to see your order</h1>
             <SignInButton mode='modal'>
                 <Button className='self-start'>Sign in</Button>
             </SignInButton>
@@ -102,13 +102,15 @@ function Paid({ order }: { order: Order & { status: PaidOrderStatus } }) {
             <div className='flex flex-col gap-2'>
                 <Link
                     to='/orders'
-                    className='flex items-center gap-1 self-start text-sm text-muted-foreground hover:text-foreground'
+                    className='inline-flex items-center gap-1 self-start text-sm font-medium text-muted-foreground hover:text-foreground'
                 >
                     <ArrowLeft className='size-4' aria-hidden />
                     Your orders
                 </Link>
-                <h1 className='flex items-center gap-3 text-3xl font-bold tracking-tight'>
-                    {order.status === 'paid' && <CircleCheck className='size-8 text-primary' aria-hidden />}
+                <h1 className='flex items-center gap-3 text-3xl font-bold tracking-[-0.025em]'>
+                    {order.status === 'paid' && (
+                        <CircleCheck className='size-8 text-primary dark:text-accent-ink' aria-hidden />
+                    )}
                     {HEADINGS[order.status]}
                 </h1>
                 <p className='text-muted-foreground'>
@@ -125,7 +127,10 @@ function Paid({ order }: { order: Order & { status: PaidOrderStatus } }) {
             </div>
 
             {order.parcelSize && (
-                <section aria-label='Delivery' className='flex flex-col gap-4 rounded-lg border p-4'>
+                <section
+                    aria-label='Delivery'
+                    className='flex flex-col gap-4 rounded-xl border border-border bg-card p-5'
+                >
                     <OrderProgress status={order.status} />
                     <Shipment
                         carrier={order.carrier}
@@ -138,18 +143,23 @@ function Paid({ order }: { order: Order & { status: PaidOrderStatus } }) {
 
             <ul className='flex flex-col gap-4'>
                 {order.items.map((item, index) => (
-                    <li key={index} className='flex flex-col gap-2 rounded-lg border p-4'>
+                    <li key={index} className='flex flex-col gap-2.5 rounded-xl border border-border bg-card p-5'>
                         <div className='flex items-start justify-between gap-4'>
-                            <Link to={`/models/${item.slug}`} className='font-medium hover:underline'>
+                            <Link
+                                to={`/models/${item.slug}`}
+                                className='font-semibold hover:text-accent-ink hover:underline'
+                            >
                                 {item.quantity > 1 && `${item.quantity} × `}
                                 {item.title}
                             </Link>
-                            <span className='tabular-nums'>{formatPrice(item.unitPriceCents * item.quantity)}</span>
+                            <span className='font-medium tabular-nums'>
+                                {formatPrice(item.unitPriceCents * item.quantity)}
+                            </span>
                         </div>
                         {item.print ? (
                             <p className='flex items-center gap-1.5 text-sm text-muted-foreground'>
                                 {item.print.colours.length > 0 && (
-                                    <ColourSwatch colours={item.print.colours} className='size-3' />
+                                    <ColourSwatch colours={item.print.colours} className='size-3.5' />
                                 )}
                                 Print · {printOptionText(item.print)}
                             </p>
@@ -182,11 +192,14 @@ function Paid({ order }: { order: Order & { status: PaidOrderStatus } }) {
 
 function ShipsTo({ address }: { address: ShippingAddress }) {
     return (
-        <section aria-labelledby='ships-to-heading' className='flex flex-col gap-1 rounded-lg border p-4 text-sm'>
-            <h2 id='ships-to-heading' className='font-medium'>
+        <section
+            aria-labelledby='ships-to-heading'
+            className='flex flex-col gap-1.5 rounded-xl border border-border bg-surface-subtle p-5 text-sm'
+        >
+            <h2 id='ships-to-heading' className='font-semibold'>
                 Ships to
             </h2>
-            <address className='text-muted-foreground not-italic'>
+            <address className='leading-relaxed text-muted-foreground not-italic'>
                 {address.name}
                 <br />
                 {address.line1}
@@ -211,7 +224,7 @@ function ShipsTo({ address }: { address: ShippingAddress }) {
 
 function OrderTotals({ order }: { order: Order }) {
     return (
-        <dl className='grid grid-cols-[1fr_auto] gap-y-1 border-t pt-4 text-sm'>
+        <dl className='grid grid-cols-[1fr_auto] gap-y-1.5 border-t border-border pt-4 text-sm'>
             {order.parcelSize && (
                 <>
                     <dt className='text-muted-foreground'>Shipping ({PARCEL_SIZE_NAMES[order.parcelSize]} parcel)</dt>
@@ -251,7 +264,7 @@ function Pending() {
 
     return slow ? (
         <>
-            <h1 className='text-3xl font-bold tracking-tight'>Your payment is still being processed</h1>
+            <h1 className='text-3xl font-bold tracking-[-0.025em]'>Your payment is still being processed</h1>
             <p className='text-muted-foreground'>
                 Some payment methods take longer to confirm. You can leave this page: come back to it later, and it will
                 show your order once the payment has gone through.
@@ -269,7 +282,7 @@ function Pending() {
         </>
     ) : (
         <>
-            <h1 className='flex items-center gap-3 text-3xl font-bold tracking-tight'>
+            <h1 className='flex items-center gap-3 text-3xl font-bold tracking-[-0.025em]'>
                 <LoaderCircle className='size-7 animate-spin text-muted-foreground' aria-hidden />
                 Confirming your payment
             </h1>
@@ -282,7 +295,7 @@ function NotPaid({ order }: { order: Order }) {
     const refunded = order.status === 'refunded';
     return (
         <>
-            <h1 className='text-3xl font-bold tracking-tight'>
+            <h1 className='text-3xl font-bold tracking-[-0.025em]'>
                 {refunded ? 'This order was refunded' : 'The payment didn’t go through'}
             </h1>
             <p className='text-muted-foreground'>

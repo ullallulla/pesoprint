@@ -31,10 +31,10 @@ export async function loader(args: Route.LoaderArgs) {
 export default function OrdersPage({ loaderData }: Route.ComponentProps) {
     const { list } = loaderData;
     return (
-        <main className='mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6 px-4 py-10'>
+        <main className='mx-auto flex w-full max-w-3xl flex-1 flex-col gap-7 px-4 py-10 sm:px-6'>
             {list === null ? (
                 <>
-                    <h1 className='text-3xl font-bold tracking-tight'>Sign in to see your orders</h1>
+                    <h1 className='text-3xl font-bold tracking-[-0.025em]'>Sign in to see your orders</h1>
                     <p className='text-muted-foreground'>Follow your prints from the printer to your door.</p>
                     <SignInButton mode='modal'>
                         <Button className='self-start'>Sign in</Button>
@@ -43,16 +43,16 @@ export default function OrdersPage({ loaderData }: Route.ComponentProps) {
             ) : (
                 <>
                     <div className='flex flex-col gap-2'>
-                        <h1 className='text-3xl font-bold tracking-tight'>Your orders</h1>
+                        <h1 className='text-3xl font-bold tracking-[-0.025em] sm:text-4xl'>Your orders</h1>
                         <p className='text-muted-foreground'>
                             Everything you&apos;ve bought, newest first. Prints show where they&apos;ve got to, with the
                             tracking number once they&apos;re on their way.
                         </p>
                     </div>
                     {list.orders.length === 0 ? (
-                        <div className='flex flex-col items-start gap-4'>
+                        <div className='flex flex-col items-start gap-4 rounded-xl border border-dashed border-border bg-surface-subtle p-8'>
                             <p className='text-muted-foreground'>You haven&apos;t ordered anything yet.</p>
-                            <Button asChild variant='outline'>
+                            <Button asChild>
                                 <Link to='/models'>Browse models</Link>
                             </Button>
                         </div>
@@ -80,27 +80,35 @@ function OrderCard({ order }: { order: OrderSummary }) {
 
     return (
         <li>
-            <article aria-labelledby={headingId} className='flex flex-col gap-4 rounded-lg border p-4'>
+            <article
+                aria-labelledby={headingId}
+                className='flex flex-col gap-4 rounded-xl border border-border bg-card p-5'
+            >
                 <div className='flex flex-wrap items-start justify-between gap-2'>
                     <div className='flex flex-col gap-0.5'>
-                        <h2 id={headingId} className='font-medium'>
-                            <Link to={`/orders/${order.id}`} className='flex items-center gap-1 hover:underline'>
+                        <h2 id={headingId} className='font-semibold'>
+                            <Link
+                                to={`/orders/${order.id}`}
+                                className='inline-flex items-center gap-1 hover:text-accent-ink hover:underline'
+                            >
                                 Order of <time dateTime={date}>{formatDate(date)}</time>
                                 <ChevronRight className='size-4' aria-hidden />
                             </Link>
                         </h2>
-                        <p className='text-sm text-muted-foreground tabular-nums'>{formatPrice(order.totalCents)}</p>
+                        <p className='text-sm font-medium text-muted-foreground tabular-nums'>
+                            {formatPrice(order.totalCents)}
+                        </p>
                     </div>
                     <Badge variant={order.status === 'refunded' ? 'outline' : 'secondary'}>
                         {buyerStatusLabel(order)}
                     </Badge>
                 </div>
 
-                <ul className='flex flex-col gap-1 text-sm'>
+                <ul className='flex flex-col gap-1.5 text-sm'>
                     {order.items.map((item, index) => (
                         <li key={index} className='flex items-center gap-1.5'>
                             {item.print && item.print.colours.length > 0 && (
-                                <ColourSwatch colours={item.print.colours} className='size-3' />
+                                <ColourSwatch colours={item.print.colours} className='size-3.5' />
                             )}
                             <span>
                                 {item.quantity > 1 && `${item.quantity} × `}

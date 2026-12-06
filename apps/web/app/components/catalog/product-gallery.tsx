@@ -25,7 +25,7 @@ export function ProductGallery({ images, title, preview }: ProductGalleryProps) 
 
     return (
         <div className='flex flex-col gap-3'>
-            <div className='relative aspect-[4/3] overflow-hidden rounded-lg border bg-muted'>
+            <div className='relative aspect-[4/3] overflow-hidden rounded-xl border border-border bg-surface-stage dark:after:pointer-events-none dark:after:absolute dark:after:inset-0 dark:after:bg-[radial-gradient(ellipse_at_center,transparent_54%,rgba(17,18,16,0.34)_100%)]'>
                 {show3d ? (
                     <LazyModelViewer url={preview.url} title={title} />
                 ) : current ? (
@@ -34,7 +34,7 @@ export function ProductGallery({ images, title, preview }: ProductGalleryProps) 
                         alt={current.alt}
                         width={current.width}
                         height={current.height}
-                        className='absolute inset-0 size-full object-contain'
+                        className='absolute inset-0 size-full object-contain dark:brightness-[0.84] dark:contrast-[1.06]'
                         fetchPriority='high'
                     />
                 ) : (
@@ -46,7 +46,7 @@ export function ProductGallery({ images, title, preview }: ProductGalleryProps) 
             </div>
 
             {preview && interactive && (
-                <div className='flex gap-2'>
+                <div className='inline-flex w-fit gap-1 rounded-lg border border-border bg-surface-subtle p-1'>
                     <ViewButton active={view === 'photos'} onClick={() => setView('photos')}>
                         <Images className='size-4' aria-hidden />
                         Photos
@@ -59,7 +59,7 @@ export function ProductGallery({ images, title, preview }: ProductGalleryProps) 
             )}
 
             {view === 'photos' && images.length > 1 && (
-                <ul className='flex gap-2 overflow-x-auto' aria-label='Images'>
+                <ul className='flex gap-2.5 overflow-x-auto pb-1' aria-label='Images'>
                     {images.map((image, index) => (
                         <li key={image.url} className='shrink-0'>
                             <button
@@ -68,8 +68,10 @@ export function ProductGallery({ images, title, preview }: ProductGalleryProps) 
                                 aria-label={`Show image ${index + 1}: ${image.alt}`}
                                 aria-pressed={index === selected}
                                 className={cn(
-                                    'block overflow-hidden rounded-md border-2 transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none',
-                                    index === selected ? 'border-primary' : 'border-transparent hover:border-border',
+                                    'block overflow-hidden rounded-lg border-2 bg-surface-stage transition-[border-color,opacity] duration-150 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none',
+                                    index === selected
+                                        ? 'border-primary'
+                                        : 'border-transparent opacity-80 hover:border-border hover:opacity-100',
                                 )}
                             >
                                 <img
@@ -78,7 +80,7 @@ export function ProductGallery({ images, title, preview }: ProductGalleryProps) 
                                     width={image.width}
                                     height={image.height}
                                     loading='lazy'
-                                    className='aspect-[4/3] w-24 object-cover'
+                                    className='aspect-[4/3] w-24 object-cover dark:brightness-[0.84] dark:contrast-[1.06]'
                                 />
                             </button>
                         </li>
@@ -104,8 +106,10 @@ function ViewButton({
             onClick={onClick}
             aria-pressed={active}
             className={cn(
-                'inline-flex items-center gap-2 rounded-md border px-3 py-1.5 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none',
-                active ? 'border-primary bg-primary text-primary-foreground' : 'hover:bg-muted',
+                'inline-flex cursor-pointer items-center gap-2 rounded-md px-3 py-1.5 text-sm font-medium transition-[background-color,color] duration-150 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none',
+                active
+                    ? 'bg-primary text-primary-foreground shadow-xs'
+                    : 'text-muted-foreground hover:bg-accent hover:text-foreground',
             )}
         >
             {children}

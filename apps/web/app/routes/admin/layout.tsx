@@ -32,8 +32,8 @@ const sections = [
 
 export default function AdminLayout() {
     return (
-        <div className='mx-auto flex w-full max-w-7xl flex-1 flex-col gap-6 px-4 py-8'>
-            <nav aria-label='Admin' className='flex gap-1 border-b'>
+        <div className='mx-auto flex w-full max-w-6xl flex-1 flex-col gap-6 px-4 py-8 sm:px-6'>
+            <nav aria-label='Admin' className='flex gap-1 overflow-x-auto border-b border-border'>
                 {sections.map((section) => (
                     <NavLink
                         key={section.to}
@@ -41,8 +41,10 @@ export default function AdminLayout() {
                         end={section.end}
                         className={({ isActive }) =>
                             cn(
-                                '-mb-px border-b-2 px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground',
-                                isActive ? 'border-primary text-foreground' : 'border-transparent',
+                                '-mb-px shrink-0 border-b-2 px-3.5 py-2.5 text-sm font-medium transition-colors hover:text-foreground',
+                                isActive
+                                    ? 'border-primary text-foreground dark:border-accent-ink'
+                                    : 'border-transparent text-muted-foreground',
                             )
                         }
                     >
@@ -61,10 +63,10 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
     const status = isRouteErrorResponse(error) ? error.status : 500;
 
     return (
-        <main className='mx-auto flex w-full max-w-7xl flex-1 flex-col items-start gap-4 px-4 py-16'>
+        <main className='mx-auto flex w-full max-w-6xl flex-1 flex-col items-start gap-4 px-4 py-16 sm:px-6'>
             {status === 401 ? (
                 <>
-                    <h1 className='text-3xl font-bold'>Sign in required</h1>
+                    <h1 className='text-3xl font-bold tracking-[-0.025em]'>Sign in required</h1>
                     <p className='text-muted-foreground'>Sign in with an admin account to open the dashboard.</p>
                     <SignInButton mode='modal'>
                         <Button>Sign in</Button>
@@ -72,7 +74,7 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
                 </>
             ) : status === 403 ? (
                 <>
-                    <h1 className='text-3xl font-bold'>No access</h1>
+                    <h1 className='text-3xl font-bold tracking-[-0.025em]'>No access</h1>
                     <p className='text-muted-foreground'>Your account doesn't have admin rights.</p>
                     <Button asChild variant='outline'>
                         <Link to='/'>Back to home</Link>
@@ -80,7 +82,7 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
                 </>
             ) : status === 404 ? (
                 <>
-                    <h1 className='text-3xl font-bold'>Not found</h1>
+                    <h1 className='text-3xl font-bold tracking-[-0.025em]'>Not found</h1>
                     <p className='text-muted-foreground'>It may have been deleted.</p>
                     <Button asChild variant='outline'>
                         <Link to='/admin'>Back to the dashboard</Link>
@@ -88,7 +90,7 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
                 </>
             ) : (
                 <>
-                    <h1 className='text-3xl font-bold'>The dashboard couldn't load</h1>
+                    <h1 className='text-3xl font-bold tracking-[-0.025em]'>The dashboard couldn't load</h1>
                     <p className='text-muted-foreground'>The API may be down. Try again in a moment.</p>
                 </>
             )}

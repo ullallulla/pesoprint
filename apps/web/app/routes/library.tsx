@@ -24,10 +24,10 @@ export async function loader(args: Route.LoaderArgs) {
 export default function LibraryPage({ loaderData }: Route.ComponentProps) {
     const { items } = loaderData;
     return (
-        <main className='mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6 px-4 py-10'>
+        <main className='mx-auto flex w-full max-w-3xl flex-1 flex-col gap-7 px-4 py-10 sm:px-6'>
             {items === null ? (
                 <>
-                    <h1 className='text-3xl font-bold tracking-tight'>Sign in to see your library</h1>
+                    <h1 className='text-3xl font-bold tracking-[-0.025em]'>Sign in to see your library</h1>
                     <p className='text-muted-foreground'>The models you buy are kept here, ready to download.</p>
                     <SignInButton mode='modal'>
                         <Button className='self-start'>Sign in</Button>
@@ -36,15 +36,15 @@ export default function LibraryPage({ loaderData }: Route.ComponentProps) {
             ) : (
                 <>
                     <div className='flex flex-col gap-2'>
-                        <h1 className='text-3xl font-bold tracking-tight'>Your library</h1>
+                        <h1 className='text-3xl font-bold tracking-[-0.025em] sm:text-4xl'>Your library</h1>
                         <p className='text-muted-foreground'>
                             The models you&apos;ve bought. Download them as often as you like.
                         </p>
                     </div>
                     {items.length === 0 ? (
-                        <div className='flex flex-col items-start gap-4'>
+                        <div className='flex flex-col items-start gap-4 rounded-xl border border-dashed border-border bg-surface-subtle p-8'>
                             <p className='text-muted-foreground'>You haven&apos;t bought any models yet.</p>
-                            <Button asChild variant='outline'>
+                            <Button asChild>
                                 <Link to='/models'>Browse models</Link>
                             </Button>
                         </div>
@@ -75,10 +75,11 @@ function LibraryEntry({ item }: { item: LibraryItem }) {
             <Box className='size-6' />
         </div>
     );
-    const thumbnailClass = 'aspect-[4/3] w-24 shrink-0 overflow-hidden rounded-md bg-muted';
+    const thumbnailClass =
+        'aspect-[4/3] w-24 shrink-0 overflow-hidden rounded-lg border border-border bg-surface-stage';
 
     return (
-        <li className='flex flex-col gap-4 rounded-lg border p-4 sm:flex-row'>
+        <li className='flex flex-col gap-4 rounded-xl border border-border bg-card p-5 sm:flex-row'>
             {/* An archived model has no page to link to, but its files are still the buyer's. */}
             {item.listed ? (
                 <Link to={`/models/${item.slug}`} tabIndex={-1} aria-hidden className={thumbnailClass}>
@@ -91,9 +92,9 @@ function LibraryEntry({ item }: { item: LibraryItem }) {
             )}
             <div className='flex min-w-0 flex-1 flex-col gap-3'>
                 <div className='flex flex-col gap-1'>
-                    <h2 className='flex flex-wrap items-center gap-2 font-medium'>
+                    <h2 className='flex flex-wrap items-center gap-2 font-semibold'>
                         {item.listed ? (
-                            <Link to={`/models/${item.slug}`} className='hover:underline'>
+                            <Link to={`/models/${item.slug}`} className='hover:text-accent-ink hover:underline'>
                                 {item.title}
                             </Link>
                         ) : (
@@ -108,7 +109,7 @@ function LibraryEntry({ item }: { item: LibraryItem }) {
                                 {' · '}
                                 <Link
                                     to={`/orders/${item.orderId}`}
-                                    className='underline underline-offset-4 hover:text-foreground'
+                                    className='font-medium text-accent-ink underline underline-offset-4'
                                 >
                                     View order
                                 </Link>

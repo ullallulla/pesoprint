@@ -1,0 +1,391 @@
+{
+    "schemaVersion": 2,
+    "generatedAt": "2026-12-06T10:00:13Z",
+    "title": "Design System: Pesoprint",
+    "extensions": {
+        "colorMeta": {
+            "moss-olive": {
+                "role": "primary",
+                "displayName": "Warm Moss-Olive",
+                "canonical": "#747142",
+                "tonalRamp": ["#262514", "#3b3a20", "#55532f", "#747142", "#928f5c", "#b2af7e", "#d3d1ab", "#f2f1e2"]
+            },
+            "moss-olive-hover": {
+                "role": "primary",
+                "displayName": "Deep Moss-Olive",
+                "canonical": "#5e5c35",
+                "tonalRamp": ["#201f11", "#34331c", "#494728", "#5e5c35", "#7d7a4c", "#9e9b6c", "#c6c49e", "#ecebd9"]
+            },
+            "moss-olive-hover-dark": {
+                "role": "primary",
+                "displayName": "Deepened Moss-Olive Dark",
+                "canonical": "#646138",
+                "tonalRamp": ["#222112", "#37351e", "#4e4b2b", "#646138", "#838050", "#a4a172", "#cbc8a4", "#eeede0"]
+            },
+            "olive-ink": {
+                "role": "primary",
+                "displayName": "Dark Olive Ink",
+                "canonical": "#55532f",
+                "tonalRamp": ["#1d1c0f", "#2f2e19", "#424024", "#55532f", "#737044", "#949166", "#bfbd99", "#eae9d8"]
+            },
+            "lichen-ink-dark": {
+                "role": "primary",
+                "displayName": "Pale Lichen-Olive",
+                "canonical": "#c4bf7e",
+                "tonalRamp": ["#292817", "#434125", "#605d37", "#807c4c", "#a39f65", "#c4bf7e", "#dddab0", "#f4f3e4"]
+            },
+            "ochre-star": {
+                "role": "secondary",
+                "displayName": "Workshop Ochre-Amber",
+                "canonical": "#c28426",
+                "tonalRamp": ["#332006", "#54360c", "#7a5114", "#a16c1c", "#c28426", "#daa54c", "#ecc98a", "#faeed6"]
+            },
+            "amber-star-dark": {
+                "role": "secondary",
+                "displayName": "Warm Amber Gold",
+                "canonical": "#d99d3b",
+                "tonalRamp": ["#362307", "#5a3c0e", "#825818", "#ae7724", "#d99d3b", "#e6b868", "#f2d49f", "#fbf1dd"]
+            },
+            "brick-destructive": {
+                "role": "secondary",
+                "displayName": "Workshop Brick Red",
+                "canonical": "#b9382c",
+                "tonalRamp": ["#380e0a", "#5c1913", "#82251d", "#b9382c", "#d45c50", "#e58980", "#f3bcb6", "#fce9e7"]
+            },
+            "brick-destructive-dark": {
+                "role": "secondary",
+                "displayName": "Bright Brick Red",
+                "canonical": "#dc5448",
+                "tonalRamp": ["#3c110d", "#631e18", "#8f2d24", "#ba3e33", "#dc5448", "#ea8076", "#f5b6b0", "#fde7e5"]
+            },
+            "ground-light": {
+                "role": "neutral",
+                "displayName": "Clean Neutral Ground",
+                "canonical": "#ffffff",
+                "tonalRamp": ["#181916", "#373832", "#595a52", "#7e7f76", "#a6a79e", "#cdcec7", "#ebebe6", "#ffffff"]
+            },
+            "limestone-subtle": {
+                "role": "neutral",
+                "displayName": "Warm Limestone",
+                "canonical": "#f8f7f3",
+                "tonalRamp": ["#1f1e1a", "#3d3c34", "#5e5d52", "#838174", "#a9a799", "#ceccc0", "#e7e6dd", "#f8f7f3"]
+            },
+            "stone-stage": {
+                "role": "neutral",
+                "displayName": "Warm Stone Stage",
+                "canonical": "#f3f2ec",
+                "tonalRamp": ["#201f19", "#3f3d33", "#615f51", "#858372", "#aba998", "#d0cec0", "#e5e4da", "#f3f2ec"]
+            },
+            "parchment-accent": {
+                "role": "neutral",
+                "displayName": "Muted Parchment",
+                "canonical": "#eeede4",
+                "tonalRamp": ["#212018", "#413f32", "#63614f", "#888570", "#aea994", "#d2ceb9", "#e5e3d6", "#f4f3ec"]
+            },
+            "hairline-light": {
+                "role": "neutral",
+                "displayName": "Warm Hairline",
+                "canonical": "#e5e4dc",
+                "tonalRamp": ["#20201a", "#3f3e35", "#605f53", "#838275", "#a8a79a", "#cbc9bd", "#e5e4dc", "#f5f5f0"]
+            },
+            "control-stroke-light": {
+                "role": "neutral",
+                "displayName": "Stone Control Stroke",
+                "canonical": "#d9d8ce",
+                "tonalRamp": ["#21201a", "#3f3e34", "#605f51", "#838273", "#a7a697", "#c4c3b6", "#d9d8ce", "#f2f2ec"]
+            },
+            "slate-olive-muted": {
+                "role": "neutral",
+                "displayName": "Weathered Slate-Olive",
+                "canonical": "#555449",
+                "tonalRamp": ["#1a1a16", "#313029", "#555449", "#767567", "#99988a", "#bcbba9", "#dcdcd1", "#f3f3ed"]
+            },
+            "charcoal-ink": {
+                "role": "neutral",
+                "displayName": "Charcoal Stone Ink",
+                "canonical": "#181916",
+                "tonalRamp": ["#111210", "#181916", "#353731", "#585a52", "#7e8077", "#a7a9a0", "#d1d2cb", "#f2f2ee"]
+            },
+            "obsidian-ground": {
+                "role": "neutral",
+                "displayName": "Warm Obsidian",
+                "canonical": "#111210",
+                "tonalRamp": ["#111210", "#1d1f1b", "#373933", "#585b52", "#7e8177", "#a7aaa0", "#d1d3cb", "#f2f2ee"]
+            },
+            "obsidian-subtle": {
+                "role": "neutral",
+                "displayName": "Obsidian Slate",
+                "canonical": "#151613",
+                "tonalRamp": ["#111210", "#151613", "#2d2f29", "#4f5148", "#75786d", "#9fa196", "#cccdc5", "#f0f1ec"]
+            },
+            "obsidian-card": {
+                "role": "neutral",
+                "displayName": "Dark Workshop Card",
+                "canonical": "#1a1b18",
+                "tonalRamp": ["#111210", "#1a1b18", "#32342e", "#53554c", "#797c71", "#a2a49a", "#ced0c7", "#f1f2ed"]
+            },
+            "obsidian-popover": {
+                "role": "neutral",
+                "displayName": "Elevated Obsidian",
+                "canonical": "#1d1e1a",
+                "tonalRamp": ["#111210", "#1d1e1a", "#353730", "#57594f", "#7d7f74", "#a5a79c", "#d0d2c9", "#f2f2ed"]
+            },
+            "obsidian-muted": {
+                "role": "neutral",
+                "displayName": "Muted Obsidian",
+                "canonical": "#1f201c",
+                "tonalRamp": ["#111210", "#1f201c", "#373932", "#595b51", "#7f8176", "#a7a99e", "#d2d3ca", "#f2f2ee"]
+            },
+            "obsidian-stage": {
+                "role": "neutral",
+                "displayName": "Charcoal Photo Stage",
+                "canonical": "#232420",
+                "tonalRamp": ["#111210", "#232420", "#3b3d36", "#5c5e55", "#818479", "#a9aba1", "#d3d4cc", "#f2f3ee"]
+            },
+            "obsidian-accent": {
+                "role": "neutral",
+                "displayName": "Dark Hover Surface",
+                "canonical": "#252620",
+                "tonalRamp": ["#121310", "#252620", "#3d3f35", "#5f6154", "#848678", "#abada0", "#d4d5cb", "#f3f3ee"]
+            },
+            "obsidian-hairline": {
+                "role": "neutral",
+                "displayName": "Obsidian Hairline",
+                "canonical": "#2a2b26",
+                "tonalRamp": ["#131411", "#2a2b26", "#42443c", "#63655b", "#888a7f", "#afb1a7", "#d6d7cf", "#f3f4ef"]
+            },
+            "obsidian-control-stroke": {
+                "role": "neutral",
+                "displayName": "Obsidian Control Stroke",
+                "canonical": "#34352f",
+                "tonalRamp": ["#151613", "#34352f", "#4d4f46", "#6d6f64", "#919388", "#b6b8ae", "#dadbd4", "#f5f5f1"]
+            },
+            "stone-muted-dark": {
+                "role": "neutral",
+                "displayName": "Muted Stone Ink",
+                "canonical": "#a9a99f",
+                "tonalRamp": ["#1b1b18", "#353530", "#55554e", "#7a7a71", "#a9a99f", "#c5c5bd", "#dfdfd9", "#f4f4f1"]
+            },
+            "bone-ink-dark": {
+                "role": "neutral",
+                "displayName": "Warm Bone Ink",
+                "canonical": "#f2f2ee",
+                "tonalRamp": ["#191916", "#373732", "#595951", "#7f7f75", "#a7a79d", "#cdcdc5", "#e5e5df", "#f2f2ee"]
+            }
+        },
+        "typographyMeta": {
+            "display": {
+                "displayName": "Display",
+                "purpose": "Home hero headline (36px mobile to 44px desktop, tight -0.03em tracking)."
+            },
+            "headline": {
+                "displayName": "Headline",
+                "purpose": "Section dividers (24px) and product detail titles (30px to 34px)."
+            },
+            "title": {
+                "displayName": "Title",
+                "purpose": "Product card titles (15.8px semibold) and secondary sub-section headers."
+            },
+            "body": {
+                "displayName": "Body",
+                "purpose": "Hero lead copy, model descriptions, configurator instructions, and legal prose."
+            },
+            "label": {
+                "displayName": "Label",
+                "purpose": "Buttons, nav items, filter chips, ratings, and inline EUR VAT-inclusive pricing with tabular numerals."
+            },
+            "mono": {
+                "displayName": "Mono",
+                "purpose": "Physical printed dimensions (mm), filament weight (g), and downloadable file format/size metadata."
+            }
+        },
+        "shadows": [
+            {
+                "name": "control-xs",
+                "value": "0 1px 2px 0 rgb(0 0 0 / 0.05)",
+                "purpose": "Whisper-thin resting bevel on buttons, inputs, active filter chips, and swatches."
+            },
+            {
+                "name": "card-hover-light",
+                "value": "0 6px 20px -8px rgba(24, 25, 22, 0.14)",
+                "purpose": "Subtle pointer hover elevation on ProductCard in Light Mode."
+            },
+            {
+                "name": "card-hover-dark",
+                "value": "0 8px 24px -8px rgba(0, 0, 0, 0.45)",
+                "purpose": "Subtle pointer hover elevation on ProductCard in Dark Mode."
+            },
+            {
+                "name": "swatch-rest",
+                "value": "0 0 0 1px var(--color-border, #e5e4dc)",
+                "purpose": "Outer hairline ring separating filament colour swatches from the card surface."
+            },
+            {
+                "name": "swatch-selected-light",
+                "value": "0 0 0 2px var(--color-primary, #747142)",
+                "purpose": "Selected filament swatch ring in Light Mode."
+            },
+            {
+                "name": "swatch-selected-dark",
+                "value": "0 0 0 2px var(--color-accent-ink, #c4bf7e)",
+                "purpose": "Selected filament swatch ring in Dark Mode."
+            },
+            {
+                "name": "focus-ring",
+                "value": "0 0 0 3px color-mix(in srgb, var(--ring, #747142) 45%, transparent)",
+                "purpose": "Keyboard focus-visible halo on interactive controls."
+            }
+        ],
+        "motion": [
+            {
+                "name": "theme-surface",
+                "value": "180ms cubic-bezier(0.22, 1, 0.36, 1)",
+                "purpose": "Smooth background-color and ink transition during Light/Dark theme toggles (disabled under prefers-reduced-motion)."
+            },
+            {
+                "name": "control-fast",
+                "value": "150ms ease",
+                "purpose": "Tactile color, border, and shadow response on buttons, links, filter chips, cards, and inputs."
+            },
+            {
+                "name": "media-zoom",
+                "value": "300ms ease",
+                "purpose": "Gentle 1.03x–1.04x hover scale on 4:3 product card and hero triptych photography."
+            },
+            {
+                "name": "nav-progress",
+                "value": "1.1s ease-in-out infinite",
+                "purpose": "Indeterminate 2px top progress bar during route transitions (static 60% opacity under prefers-reduced-motion)."
+            }
+        ],
+        "breakpoints": [
+            { "name": "sm", "value": "640px" },
+            { "name": "md", "value": "768px" },
+            { "name": "lg", "value": "1024px" },
+            { "name": "container-max", "value": "1152px" }
+        ]
+    },
+    "components": [
+        {
+            "name": "Primary Button",
+            "kind": "button",
+            "refersTo": "button-primary",
+            "description": "Primary workshop action button in solid warm moss-olive with crisp white ink.",
+            "html": "<button type=\"button\" class=\"ds-btn-primary\">Browse models <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></button>",
+            "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 20px; border: none; border-radius: var(--radius-lg, 10px); background: var(--primary, #747142); color: var(--primary-foreground, #ffffff); font-family: 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif; font-size: 0.9375rem; font-weight: 600; cursor: pointer; box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); transition: background-color 150ms ease, box-shadow 150ms ease; } .ds-btn-primary:hover { background: var(--primary-hover, #5e5c35); } .ds-btn-primary:focus-visible { outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring, #747142) 45%, transparent); } .ds-btn-primary:disabled { opacity: 0.5; pointer-events: none; }"
+        },
+        {
+            "name": "Outline Button",
+            "kind": "button",
+            "refersTo": "button-outline",
+            "description": "Secondary bordered action for cart links, clear-filter actions, and quiet storefront alternatives.",
+            "html": "<button type=\"button\" class=\"ds-btn-outline\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"21\" r=\"1\"/><circle cx=\"19\" cy=\"21\" r=\"1\"/><path d=\"M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12\"/></svg> View cart</button>",
+            "css": ".ds-btn-outline { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 14px; border: 1px solid var(--border, #e5e4dc); border-radius: var(--radius-lg, 10px); background: var(--background, #ffffff); color: var(--foreground, #181916); font-family: 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif; font-size: 0.875rem; font-weight: 600; cursor: pointer; box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease; } .ds-btn-outline:hover { border-color: var(--input, #d9d8ce); background: var(--accent, #eeede4); } .ds-btn-outline:focus-visible { outline: none; border-color: var(--ring, #747142); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring, #747142) 45%, transparent); }"
+        },
+        {
+            "name": "Catalog Offer Filter Chips",
+            "kind": "chip",
+            "refersTo": "filter-chip-active",
+            "description": "Progressive GET-link filter strip for switching between Everything, Free downloads, Paid files, and Printed to order.",
+            "html": "<div class=\"ds-chip-row\"><a href=\"#\" aria-current=\"true\" class=\"ds-chip ds-chip-active\">Everything</a><a href=\"#\" class=\"ds-chip\">Free downloads</a><a href=\"#\" class=\"ds-chip\">Printed to order</a></div>",
+            "css": ".ds-chip-row { display: flex; flex-wrap: wrap; gap: 8px; } .ds-chip { display: inline-flex; align-items: center; height: 34px; padding: 0 14px; border-radius: var(--radius-lg, 10px); border: 1px solid var(--border, #e5e4dc); background: var(--surface-subtle, #f8f7f3); color: var(--muted-foreground, #555449); font-family: 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif; font-size: 0.875rem; font-weight: 500; text-decoration: none; transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease; } .ds-chip:hover { background: var(--accent, #eeede4); color: var(--foreground, #181916); } .ds-chip-active { border-color: var(--primary, #747142); background: var(--primary, #747142); color: var(--primary-foreground, #ffffff); box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); } .ds-chip-active:hover { background: var(--primary-hover, #5e5c35); color: var(--primary-foreground, #ffffff); } .ds-chip:focus-visible { outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring, #747142) 45%, transparent); }"
+        },
+        {
+            "name": "Status Badge",
+            "kind": "chip",
+            "refersTo": "badge-secondary",
+            "description": "Compact tabular-numeral tag for order states, formats, and subtle metadata.",
+            "html": "<div class=\"ds-badge-row\"><span class=\"ds-badge ds-badge-secondary\">PLA · Matte Olive</span><span class=\"ds-badge ds-badge-primary\">In stock</span></div>",
+            "css": ".ds-badge-row { display: inline-flex; gap: 8px; align-items: center; } .ds-badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: var(--radius-md, 8px); font-family: 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif; font-size: 0.75rem; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; } .ds-badge-secondary { background: var(--secondary, #f3f2ec); color: var(--secondary-foreground, #181916); border: 1px solid color-mix(in srgb, var(--border, #e5e4dc) 70%, transparent); } .ds-badge-primary { background: var(--primary, #747142); color: var(--primary-foreground, #ffffff); border: 1px solid transparent; }"
+        },
+        {
+            "name": "Text & Search Input",
+            "kind": "input",
+            "refersTo": "input-default",
+            "description": "Standard bordered text input alongside the pill-shaped desktop header search bar.",
+            "html": "<div class=\"ds-input-stack\"><div class=\"ds-search-wrap\"><svg class=\"ds-search-icon\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/></svg><input type=\"search\" class=\"ds-search-pill\" placeholder=\"Search models...\" aria-label=\"Search models\" /></div><input type=\"number\" class=\"ds-input\" value=\"1\" min=\"1\" max=\"20\" aria-label=\"Copies\" /></div>",
+            "css": ".ds-input-stack { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; } .ds-search-wrap { position: relative; flex: 1; min-width: 220px; max-width: 320px; } .ds-search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--muted-foreground, #555449); pointer-events: none; } .ds-search-pill { width: 100%; height: 40px; padding: 4px 14px 4px 40px; border-radius: 9999px; border: 1px solid var(--input, #d9d8ce); background: var(--surface-subtle, #f8f7f3); color: var(--foreground, #181916); font-family: 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif; font-size: 0.875rem; outline: none; transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease; } .ds-search-pill:focus-visible { background: var(--background, #ffffff); border-color: var(--ring, #747142); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring, #747142) 40%, transparent); } .ds-input { width: 84px; height: 40px; padding: 4px 12px; border-radius: var(--radius-lg, 10px); border: 1px solid var(--input, #d9d8ce); background: var(--background, #ffffff); color: var(--foreground, #181916); font-family: 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif; font-size: 0.875rem; font-variant-numeric: tabular-nums; box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); outline: none; transition: border-color 150ms ease, box-shadow 150ms ease; } .ds-input:focus-visible { border-color: var(--ring, #747142); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring, #747142) 40%, transparent); }"
+        },
+        {
+            "name": "Site Header Navigation",
+            "kind": "nav",
+            "refersTo": "site-header",
+            "description": "Sticky 68px neutral header with isometric cube brand mark, Models nav link, centered pill search, theme toggle, cart counter, and Sign in CTA.",
+            "html": "<header class=\"ds-header\"><div class=\"ds-header-inner\"><div class=\"ds-header-left\"><a href=\"#\" class=\"ds-brand\"><svg width=\"26\" height=\"26\" viewBox=\"0 0 28 28\" fill=\"none\" aria-hidden=\"true\"><path d=\"M14 2.5 24 8.25v11.5L14 25.5 4 19.75V8.25L14 2.5Z\" fill=\"currentColor\" fill-opacity=\"0.14\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M4.6 8.6 14 14l9.4-5.4M14 14v11.2\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M14 2.5 24 8.25 14 14 4 8.25 14 2.5Z\" fill=\"currentColor\" fill-opacity=\"0.22\"/></svg><span>Pesoprint</span></a><a href=\"#\" class=\"ds-nav-link ds-nav-active\">Models</a></div><div class=\"ds-header-right\"><button type=\"button\" class=\"ds-theme-btn\" aria-label=\"Switch to dark mode\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z\"/></svg><span>Dark</span></button><a href=\"#\" class=\"ds-cart-link\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"21\" r=\"1\"/><circle cx=\"19\" cy=\"21\" r=\"1\"/><path d=\"M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12\"/></svg><span>Cart</span><span class=\"ds-cart-count\">2</span></a><button type=\"button\" class=\"ds-signin-btn\">Sign in</button></div></div></header>",
+            "css": ".ds-header { width: 100%; border-bottom: 1px solid var(--border, #e5e4dc); background: color-mix(in srgb, var(--background, #ffffff) 90%, transparent); backdrop-filter: blur(12px); font-family: 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif; } .ds-header-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 68px; max-width: 1152px; margin: 0 auto; padding: 0 20px; } .ds-header-left, .ds-header-right { display: flex; align-items: center; gap: 12px; } .ds-brand { display: inline-flex; align-items: center; gap: 8px; color: var(--foreground, #181916); font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; text-decoration: none; } .ds-brand svg { color: var(--primary, #747142); } .ds-nav-link { padding: 6px 12px; border-radius: var(--radius-lg, 10px); font-size: 0.875rem; font-weight: 500; color: var(--muted-foreground, #555449); text-decoration: none; transition: background-color 150ms ease, color 150ms ease; } .ds-nav-active, .ds-nav-link:hover { background: var(--accent, #eeede4); color: var(--foreground, #181916); } .ds-theme-btn { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 10px; border-radius: var(--radius-lg, 10px); border: 1px solid var(--border, #e5e4dc); background: var(--surface-subtle, #f8f7f3); color: var(--muted-foreground, #555449); font-size: 0.75rem; font-weight: 500; cursor: pointer; transition: background-color 150ms ease; } .ds-theme-btn:hover { background: var(--accent, #eeede4); } .ds-cart-link { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 10px; border-radius: var(--radius-lg, 10px); color: var(--foreground, #181916); font-size: 0.875rem; font-weight: 500; text-decoration: none; transition: background-color 150ms ease; } .ds-cart-link:hover { background: var(--accent, #eeede4); } .ds-cart-count { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 9999px; background: var(--primary, #747142); color: var(--primary-foreground, #ffffff); font-size: 0.6875rem; font-weight: 600; font-variant-numeric: tabular-nums; } .ds-signin-btn { height: 36px; padding: 0 16px; border: none; border-radius: var(--radius-lg, 10px); background: var(--primary, #747142); color: var(--primary-foreground, #ffffff); font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: background-color 150ms ease; } .ds-signin-btn:hover { background: var(--primary-hover, #5e5c35); }"
+        },
+        {
+            "name": "Product Catalog Card",
+            "kind": "card",
+            "refersTo": "product-card",
+            "description": "Title-first 4:3 catalog card with warm-stone photo stage, amber rating indicator, and inline dual-path EUR VAT-inclusive pricing.",
+            "html": "<article class=\"ds-card\"><div class=\"ds-card-stage\"><svg width=\"42\" height=\"42\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" aria-hidden=\"true\"><path d=\"M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z\"/><path d=\"m3.3 7 8.7 5 8.7-5\"/><path d=\"M12 22V12\"/></svg></div><div class=\"ds-card-body\"><div class=\"ds-card-head\"><h3 class=\"ds-card-title\"><a href=\"#\">Modular Desk Cable Clip</a></h3><span class=\"ds-card-rating\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><polygon points=\"12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2\"/></svg><strong>4.9</strong> (14)</span></div><div class=\"ds-card-meta\"><span>Desk organisation</span><span>128 downloads</span></div><p class=\"ds-card-offers\"><span class=\"ds-offer-free\">Free download</span><span class=\"ds-offer-sep\">·</span><span>Print from €12.90</span> <span class=\"ds-offer-vat\">incl. VAT</span></p></div></article>",
+            "css": ".ds-card { display: flex; flex-direction: column; width: 270px; overflow: hidden; border-radius: var(--radius-xl, 14px); border: 1px solid var(--border, #e5e4dc); background: var(--card, #ffffff); font-family: 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif; transition: border-color 150ms ease, box-shadow 150ms ease; } .ds-card:hover { border-color: var(--input, #d9d8ce); box-shadow: 0 6px 20px -8px rgba(24, 25, 22, 0.14); } .ds-card-stage { display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 3; background: var(--surface-stage, #f3f2ec); border-bottom: 1px solid color-mix(in srgb, var(--border, #e5e4dc) 60%, transparent); color: var(--muted-foreground, #555449); } .ds-card-body { display: flex; flex-direction: column; gap: 6px; padding: 16px; } .ds-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; } .ds-card-title { margin: 0; font-size: 0.9875rem; font-weight: 600; line-height: 1.35; } .ds-card-title a { color: var(--foreground, #181916); text-decoration: none; transition: color 150ms ease; } .ds-card:hover .ds-card-title a { color: var(--accent-ink, #55532f); } .ds-card-rating { display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; font-size: 0.75rem; color: var(--muted-foreground, #555449); font-variant-numeric: tabular-nums; } .ds-card-rating svg { color: var(--star, #c28426); } .ds-card-rating strong { color: var(--foreground, #181916); font-weight: 600; } .ds-card-meta { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--muted-foreground, #555449); font-variant-numeric: tabular-nums; } .ds-card-offers { margin: 8px 0 0; font-size: 0.8125rem; font-variant-numeric: tabular-nums; color: var(--foreground, #181916); } .ds-offer-free { font-weight: 600; color: var(--accent-ink, #55532f); } .ds-offer-sep { margin: 0 5px; color: var(--muted-foreground, #555449); opacity: 0.6; } .ds-offer-vat { font-size: 0.6875rem; color: var(--muted-foreground, #555449); }"
+        },
+        {
+            "name": "Print Configurator Panel",
+            "kind": "custom",
+            "refersTo": "configurator-card",
+            "description": "Inline material radio cards, stocked circular filament colour swatches, and tabular spec readout on /models/:slug.",
+            "html": "<section class=\"ds-config\"><div class=\"ds-material ds-material-active\"><span class=\"ds-radio-dot\"></span><div class=\"ds-material-info\"><div class=\"ds-material-top\"><strong>PLA</strong><span>€14.90</span></div><span class=\"ds-material-desc\">Matte finish, rigid everyday parts.</span></div></div><div class=\"ds-swatches\"><span class=\"ds-swatch ds-swatch-selected\" style=\"background:#747142\" title=\"Moss Olive\"></span><span class=\"ds-swatch\" style=\"background:#222320\" title=\"Obsidian Black\"></span><span class=\"ds-swatch\" style=\"background:conic-gradient(#181916 0deg 180deg, #c28426 180deg 360deg)\" title=\"Black / Ochre\"></span></div><div class=\"ds-spec-bar\"><span>Printed size</span><code>112 × 64 × 28 mm</code></div></section>",
+            "css": ".ds-config { display: flex; flex-direction: column; gap: 16px; width: 320px; padding: 20px; border-radius: var(--radius-xl, 14px); border: 1px solid var(--border, #e5e4dc); background: var(--card, #ffffff); font-family: 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif; color: var(--foreground, #181916); } .ds-material { display: flex; align-items: flex-start; gap: 12px; padding: 12px; border-radius: var(--radius-lg, 10px); border: 1px solid var(--border, #e5e4dc); background: color-mix(in srgb, var(--surface-subtle, #f8f7f3) 50%, transparent); } .ds-material-active { border-color: var(--primary, #747142); background: color-mix(in srgb, var(--primary, #747142) 7%, transparent); } .ds-radio-dot { width: 16px; height: 16px; margin-top: 2px; border-radius: 9999px; border: 5px solid var(--primary, #747142); background: var(--background, #ffffff); flex-shrink: 0; } .ds-material-info { display: flex; flex: 1; flex-direction: column; gap: 2px; } .ds-material-top { display: flex; justify-content: space-between; font-size: 0.875rem; font-variant-numeric: tabular-nums; } .ds-material-desc { font-size: 0.75rem; color: var(--muted-foreground, #555449); } .ds-swatches { display: flex; gap: 10px; align-items: center; } .ds-swatch { display: inline-block; width: 32px; height: 32px; border-radius: 9999px; border: 2px solid var(--card, #ffffff); box-shadow: 0 0 0 1px var(--border, #e5e4dc); cursor: pointer; transition: box-shadow 150ms ease; } .ds-swatch-selected { box-shadow: 0 0 0 2px var(--primary, #747142); } .ds-spec-bar { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-radius: var(--radius-lg, 10px); border: 1px solid var(--border, #e5e4dc); background: var(--surface-subtle, #f8f7f3); font-size: 0.8125rem; } .ds-spec-bar span { color: var(--muted-foreground, #555449); } .ds-spec-bar code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; color: var(--foreground, #181916); }"
+        }
+    ],
+    "narrative": {
+        "northStar": "The Precision Workshop Bench",
+        "overview": "Pesoprint is built around the clarity of a well-lit, solo-run 3D-printing workshop: neutral architectural stone surfaces in Light Mode (`#ffffff` ground, `#f3f2ec` photo stages) and warm obsidian in Dark Mode (`#111210` ground, `#232420` photo stages), anchored by a single disciplined warm moss-olive accent (`#747142`). Every surface respects familiar e-commerce conventions without marketplace noise, making dual-path fulfilment—free or paid 3D model files alongside made-to-order physical prints in stocked filaments—legible at a glance.\n\nHierarchy comes from tight grotesque typography, crisp 1px warm hairlines, calm tonal stepping between grounds and photo stages, and tabular numeric discipline for prices, dimensions, weights, and ratings. The system deliberately refuses cluttered file-aggregator chrome, decorative eyebrows above headings, neon gradients, and gimmicks that hide filters or prices.",
+        "keyCharacteristics": [
+            "Dedicated Light and Dark Mode parity persisted in `localStorage` with a zero-FOUC head script honoring `prefers-color-scheme`.",
+            "Warm moss-olive (`#747142`) reserved for brand identity, primary actions, active filters, and selection focus.",
+            "Self-hosted variable `Hanken Grotesk` for display and UI paired with `JetBrains Mono` for physical measurements (`mm`, `g`, file sizes).",
+            "Flat-by-default card architecture relying on 1px hairlines, tonal photo stages, and restrained hover elevation.",
+            "Dark-mode photographic glare control via brightness/contrast damping and subtle radial edge vignettes."
+        ],
+        "rules": [
+            {
+                "name": "The Split-Accent Contrast Rule",
+                "body": "Use `--primary` (`#747142`) strictly for solid filled controls with white ink (`#ffffff`), borders, and small graphic marks; never set body-sized text directly in `#747142`. Inline olive text always uses `--accent-ink` (`#55532f` in Light Mode, `#c4bf7e` in Dark Mode) so legibility stays AA-safe on every surface.",
+                "section": "colors"
+            },
+            {
+                "name": "The Real-Filament Priority Rule",
+                "body": "Keep UI chrome strictly within warm stone, obsidian, and moss-olive so stocked filament swatches and product photographs own all chromatic variety on the page.",
+                "section": "colors"
+            },
+            {
+                "name": "The Tabular Numbers Rule",
+                "body": "Every price (`€XX.XX`), rating (`4.7 (12)`), download count, quantity input, cart badge, model count, and physical dimension applies `tabular-nums` so columns and dynamic totals never jitter as values change.",
+                "section": "typography"
+            },
+            {
+                "name": "The Title-First Hierarchy Rule",
+                "body": "Cards and sections open directly with their heading—never with uppercase eyebrow or kicker text above the title.",
+                "section": "typography"
+            },
+            {
+                "name": "The Flat-By-Default Rule",
+                "body": "Resting cards, spec boxes, and category tiles carry zero drop shadow; use 1px borders and tonal stage shifts at rest, reserving elevation shadows exclusively for pointer hover on clickable catalog cards.",
+                "section": "elevation"
+            },
+            {
+                "name": "The Glare-Damped Dark Stage Rule",
+                "body": "Every photographic product stage in Dark Mode applies brightness damping (`0.82–0.84`), subtle contrast lift (`1.06`), and a dark obsidian radial edge vignette so studio photographs never glare against `#111210`.",
+                "section": "elevation"
+            }
+        ],
+        "dos": [
+            "Do use `--accent-ink` (`#55532f` light / `#c4bf7e` dark) for olive text, links, and \"Free download\" labels, keeping `--primary` (`#747142`) for solid buttons, active filter chips, and graphic marks.",
+            "Do apply `tabular-nums` to every price, rating, count, quantity, and physical measurement, and format `mm` / `g` / file-size specs in `JetBrains Mono`.",
+            "Do pair every circular `ColourSwatch` with an explicit text colour label (and live selection readout) so colour availability never relies on swatch hue alone.",
+            "Do keep `4:3` warm-stone photography stages (`--surface-stage`) with Dark Mode brightness/contrast damping and radial vignetting so product photos sit comfortably in both themes.",
+            "Do preserve progressive enhancement on filters, search, and configurator radios (standard GET/POST forms with clean URLs and `<noscript>` fallbacks) and respect `prefers-reduced-motion`."
+        ],
+        "donts": [
+            "Don't add uppercase eyebrow or kicker labels above hero headlines, section headings, or product card titles.",
+            "Don't put resting drop shadows on cards, spec lists, or category tiles—rely on 1px hairlines and tonal stepping at rest, saving elevation for card hover states.",
+            "Don't introduce secondary marketing accent hues, gradients, or promotional banners that compete with moss-olive controls and real filament colours.",
+            "Don't set body copy or links directly in `#747142` on light or dark backgrounds where contrast falls short of AA, and don't fall back to system fonts or Inter for display headings.",
+            "Don't hide EUR VAT-inclusive dual pricing, physical dimensions, or filter controls behind hover reveals or modal detours."
+        ]
+    }
+}

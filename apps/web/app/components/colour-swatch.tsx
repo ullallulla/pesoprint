@@ -15,7 +15,10 @@ export function ColourSwatch({ colours, className }: { colours: readonly { hex: 
     return (
         <span
             aria-hidden
-            className={cn('inline-block size-5 shrink-0 rounded-full border shadow-xs', className)}
+            className={cn(
+                'inline-block size-5 shrink-0 rounded-full border shadow-xs ring-1 ring-black/15 ring-inset dark:ring-white/25',
+                className,
+            )}
             style={{ background }}
         />
     );

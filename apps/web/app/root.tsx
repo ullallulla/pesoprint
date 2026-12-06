@@ -19,6 +19,7 @@ import { HeaderAuth } from '~/components/header-auth';
 import { SiteFooter } from '~/components/site-footer';
 import { SiteHeader } from '~/components/site-header';
 import { StartingUp } from '~/components/starting-up';
+import { THEME_INIT_SCRIPT } from '~/components/theme-toggle';
 import { Button } from '~/components/ui/button';
 import { getEnv } from '~/env.server';
 import { isApiUnavailable } from '~/lib/api-unavailable';
@@ -28,9 +29,6 @@ import { SENTRY_CONFIG_META } from '~/lib/sentry';
 import { browserSentryConfig } from '~/lib/sentry.server';
 
 import type { Route } from './+types/root';
-// Served from this site rather than Google Fonts, so no visitor data goes to Google.
-import '@fontsource-variable/inter/opsz.css';
-import '@fontsource-variable/inter/opsz-italic.css';
 import './app.css';
 
 // Clerk reads the session cookie on every request; rootAuthLoader passes the auth state to the browser.
@@ -50,10 +48,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
     // Missing when the root loader failed; the page then doesn't report errors from the browser.
     const sentry = useRouteLoaderData<typeof loader>('root')?.sentry;
     return (
-        <html lang='en'>
+        <html lang='en' suppressHydrationWarning>
             <head>
                 <meta charSet='utf-8' />
                 <meta name='viewport' content='width=device-width, initial-scale=1' />
+                <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
                 {sentry && <meta name={SENTRY_CONFIG_META} content={JSON.stringify(sentry)} />}
                 <Meta />
                 <Links />
@@ -132,7 +131,7 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
     if (isRouteErrorResponse(error)) {
         if (error.status === 404) {
             title = 'Page not found';
-            details = "The page you're looking for doesn't exist.";
+            details = "The page you're looking for doesn't exist or may have moved.";
         } else {
             title = `Error ${error.status}`;
             details = error.statusText || details;
@@ -145,14 +144,19 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
     return (
         <>
             <SiteHeader />
-            <main className='mx-auto flex w-full max-w-7xl flex-1 flex-col items-start gap-4 px-4 py-16'>
-                <h1 className='text-3xl font-bold'>{title}</h1>
-                <p className='text-muted-foreground'>{details}</p>
-                <Button asChild variant='outline'>
-                    <Link to='/'>Back to home</Link>
-                </Button>
+            <main className='mx-auto flex w-full max-w-6xl flex-1 flex-col items-start gap-5 px-4 py-16 sm:px-6'>
+                <h1 className='text-3xl font-bold tracking-tight md:text-4xl'>{title}</h1>
+                <p className='max-w-prose text-muted-foreground'>{details}</p>
+                <div className='flex flex-wrap gap-3'>
+                    <Button asChild>
+                        <Link to='/'>Back to home</Link>
+                    </Button>
+                    <Button asChild variant='outline'>
+                        <Link to='/models'>Browse models</Link>
+                    </Button>
+                </div>
                 {stack && (
-                    <pre className='w-full overflow-x-auto rounded-md bg-muted p-4 text-sm'>
+                    <pre className='mt-2 w-full overflow-x-auto rounded-lg border bg-surface-subtle p-4 font-mono text-xs'>
                         <code>{stack}</code>
                     </pre>
                 )}

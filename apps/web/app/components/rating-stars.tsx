@@ -17,7 +17,7 @@ export function Stars({ value, className }: { value: number; className?: string 
                     <Star key={star} className='fill-current' strokeWidth={0} />
                 ))}
             </span>
-            <span className='absolute inset-y-0 left-0 flex overflow-hidden text-foreground' style={{ width: filled }}>
+            <span className='absolute inset-y-0 left-0 flex overflow-hidden text-star' style={{ width: filled }}>
                 {STARS.map((star) => (
                     <Star key={star} className='fill-current' strokeWidth={0} />
                 ))}
@@ -34,10 +34,10 @@ export const reviewCount = (count: number) => `${count.toLocaleString('en-IE')} 
 /** "★★★★☆ 4.7 (3 reviews)": a model's rating, for its page. */
 export function RatingLine({ rating, className }: { rating: RatingSummary; className?: string }) {
     return (
-        <span className={cn('inline-flex items-center gap-1.5 text-sm', className)}>
+        <span className={cn('inline-flex items-center gap-1.5 text-sm tabular-nums', className)}>
             <Stars value={rating.average} />
             <span>
-                <span className='font-medium'>{formatRating(rating.average)}</span>
+                <span className='font-semibold text-foreground'>{formatRating(rating.average)}</span>
                 <span className='sr-only'> out of 5</span>{' '}
                 <span className='text-muted-foreground'>({reviewCount(rating.count)})</span>
             </span>

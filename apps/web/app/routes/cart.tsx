@@ -7,12 +7,12 @@ import {
     type CartLine,
     type CartQuote,
 } from '@app/shared';
-import { Box, Trash2 } from 'lucide-react';
+import { Box, ShoppingBag, Trash2 } from 'lucide-react';
 import { data, Link, useFetcher } from 'react-router';
 
+import { Select } from '~/components/admin/form';
 import { ColourSwatch } from '~/components/colour-swatch';
 import { Button } from '~/components/ui/button';
-import { Select } from '~/components/admin/form';
 import {
     cartChanged,
     cartItemFromForm,
@@ -70,11 +70,11 @@ export default function Cart({ loaderData }: Route.ComponentProps) {
     const empty = !quote || quote.lines.length === 0;
 
     return (
-        <main className='mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 px-4 py-10'>
-            <h1 className='text-3xl font-bold tracking-tight'>Your cart</h1>
+        <main className='mx-auto flex w-full max-w-5xl flex-1 flex-col gap-7 px-4 py-10 sm:px-6'>
+            <h1 className='text-3xl font-bold tracking-[-0.025em] sm:text-4xl'>Your cart</h1>
 
             {removed.length > 0 && (
-                <div className='rounded-lg border bg-muted/50 p-4 text-sm'>
+                <div className='rounded-xl border border-border bg-surface-subtle p-4 text-sm'>
                     <ul className='flex flex-col gap-1'>
                         {removed.map((item) => (
                             <li key={cartItemKey(item)}>{removalMessage(item)}</li>
@@ -84,16 +84,17 @@ export default function Cart({ loaderData }: Route.ComponentProps) {
             )}
 
             {empty ? (
-                <div className='flex flex-col items-start gap-4'>
+                <div className='flex flex-col items-start gap-4 rounded-xl border border-dashed border-border bg-surface-subtle p-8'>
+                    <ShoppingBag className='size-8 text-muted-foreground' aria-hidden />
                     <p className='text-muted-foreground'>Your cart is empty.</p>
-                    <Button asChild variant='outline'>
+                    <Button asChild>
                         <Link to='/models'>Browse models</Link>
                     </Button>
                 </div>
             ) : (
-                <div className='grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_20rem]'>
+                <div className='grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_21rem]'>
                     <section aria-label='Items'>
-                        <ul className='divide-y border-y'>
+                        <ul className='divide-y divide-border border-y border-border'>
                             {quote.lines.map((line) => (
                                 <CartRow key={cartItemKey(line)} line={line} />
                             ))}
@@ -126,12 +127,12 @@ function CartRow({ line }: { line: CartLine }) {
     const busy = fetcher.state !== 'idle';
 
     return (
-        <li className='flex gap-4 py-4 aria-busy:opacity-50' aria-busy={busy || undefined}>
+        <li className='flex gap-4 py-5 aria-busy:opacity-50' aria-busy={busy || undefined}>
             <Link
                 to={`/models/${line.slug}`}
                 tabIndex={-1}
                 aria-hidden
-                className='aspect-[4/3] w-24 shrink-0 overflow-hidden rounded-md bg-muted'
+                className='aspect-[4/3] w-24 shrink-0 overflow-hidden rounded-lg border border-border bg-surface-stage'
             >
                 {line.cover ? (
                     <img
@@ -147,17 +148,19 @@ function CartRow({ line }: { line: CartLine }) {
                     </div>
                 )}
             </Link>
-            <div className='flex min-w-0 flex-1 flex-col gap-1'>
+            <div className='flex min-w-0 flex-1 flex-col gap-1.5'>
                 <div className='flex items-start justify-between gap-4'>
-                    <Link to={`/models/${line.slug}`} className='font-medium hover:underline'>
+                    <Link to={`/models/${line.slug}`} className='font-semibold hover:text-accent-ink hover:underline'>
                         {line.title}
                     </Link>
-                    <span className='font-medium tabular-nums'>{formatPrice(line.unitPriceCents * line.quantity)}</span>
+                    <span className='font-semibold tabular-nums'>
+                        {formatPrice(line.unitPriceCents * line.quantity)}
+                    </span>
                 </div>
                 {line.print ? (
                     <p className='flex items-center gap-1.5 text-sm text-muted-foreground'>
                         {line.print.colours.length > 0 && (
-                            <ColourSwatch colours={line.print.colours} className='size-3' />
+                            <ColourSwatch colours={line.print.colours} className='size-3.5' />
                         )}
                         Print · {printOptionText(line.print)}
                         {line.quantity > 1 && ` · ${formatPrice(line.unitPriceCents)} each`}
@@ -221,7 +224,7 @@ function QuantityForm({ line, busy }: { line: CartLine; busy: boolean }) {
                 defaultValue={line.quantity}
                 disabled={busy || fetcher.state !== 'idle'}
                 onChange={(event) => fetcher.submit(event.currentTarget.form)}
-                className='h-8 w-16'
+                className='h-8.5 w-16 tabular-nums'
             >
                 {Array.from({ length: MAX_PRINT_QUANTITY }, (_, index) => index + 1).map((count) => (
                     <option key={count} value={count}>
@@ -241,11 +244,14 @@ function QuantityForm({ line, busy }: { line: CartLine; busy: boolean }) {
 function Summary({ quote }: { quote: CartQuote }) {
     const count = quote.lines.reduce((sum, line) => sum + line.quantity, 0);
     return (
-        <aside aria-labelledby='summary-heading' className='flex flex-col gap-4 rounded-lg border p-5'>
-            <h2 id='summary-heading' className='font-semibold'>
+        <aside
+            aria-labelledby='summary-heading'
+            className='flex flex-col gap-4 rounded-xl border border-border bg-card p-5 sm:p-6'
+        >
+            <h2 id='summary-heading' className='text-lg font-bold tracking-[-0.015em]'>
                 Summary
             </h2>
-            <dl className='grid grid-cols-[1fr_auto] gap-y-2 text-sm'>
+            <dl className='grid grid-cols-[1fr_auto] gap-y-2.5 text-sm'>
                 <dt className='text-muted-foreground'>
                     {count} {count === 1 ? 'item' : 'items'}
                 </dt>
@@ -258,14 +264,14 @@ function Summary({ quote }: { quote: CartQuote }) {
                         <dd className='text-right tabular-nums'>{formatPrice(quote.shippingCents)}</dd>
                     </>
                 )}
-                <dt className='border-t pt-2 text-base font-semibold'>Total</dt>
-                <dd className='border-t pt-2 text-right text-base font-semibold tabular-nums'>
+                <dt className='border-t border-border pt-3 text-base font-semibold'>Total</dt>
+                <dd className='border-t border-border pt-3 text-right text-base font-semibold tabular-nums'>
                     {formatPrice(quote.totalCents)}
                 </dd>
                 <dt className='text-muted-foreground'>Includes VAT {formatVatRate(quote.vatRateBp)}</dt>
                 <dd className='text-right text-muted-foreground tabular-nums'>{formatPrice(quote.taxCents)}</dd>
             </dl>
-            <Button asChild>
+            <Button asChild size='lg'>
                 <Link to='/checkout'>Checkout</Link>
             </Button>
         </aside>

@@ -40,10 +40,10 @@ export function StartingUp({ wakeUrl }: { wakeUrl?: string }) {
     }, [attempts, givenUp, revalidate, state, wakeUrl]);
 
     return (
-        <main className='mx-auto flex w-full max-w-7xl flex-1 flex-col items-start gap-4 px-4 py-16'>
+        <main className='mx-auto flex w-full max-w-6xl flex-1 flex-col items-start gap-4 px-4 py-16 sm:px-6'>
             {givenUp ? (
                 <>
-                    <h1 className='text-3xl font-bold'>This is taking longer than usual</h1>
+                    <h1 className='text-3xl font-bold tracking-[-0.025em]'>This is taking longer than usual</h1>
                     <p className='text-muted-foreground'>
                         The site still isn&apos;t answering. It may be down for a moment. Try again in a few minutes.
                     </p>
@@ -59,8 +59,8 @@ export function StartingUp({ wakeUrl }: { wakeUrl?: string }) {
                 </>
             ) : (
                 <>
-                    <h1 className='flex items-center gap-3 text-3xl font-bold'>
-                        <LoaderCircle className='size-7 animate-spin text-muted-foreground' aria-hidden />
+                    <h1 className='flex items-center gap-3 text-3xl font-bold tracking-[-0.025em]'>
+                        <LoaderCircle className='size-7 animate-spin text-primary dark:text-accent-ink' aria-hidden />
                         The site is starting up
                     </h1>
                     <p className='max-w-prose text-muted-foreground'>

@@ -1,15 +1,15 @@
 import { cartItemKey, formatVatRate, PARCEL_SIZE_NAMES, type CartQuote } from '@app/shared';
 import { SignInButton } from '@clerk/react-router';
 import { getAuth } from '@clerk/react-router/server';
-import { Lock } from 'lucide-react';
+import { ArrowLeft, Lock } from 'lucide-react';
 import { Form, Link, redirect, useNavigation } from 'react-router';
 
 import { Button } from '~/components/ui/button';
 import { ApiRequestError } from '~/lib/api.server';
 import { quoteCart, readCart, saveCheckout } from '~/lib/cart.server';
-import { printOptionText } from '~/lib/print-option';
 import { formatPrice } from '~/lib/format';
 import { isCartChanged, startCheckout } from '~/lib/orders.server';
+import { printOptionText } from '~/lib/print-option';
 
 import type { Route } from './+types/checkout';
 
@@ -72,20 +72,22 @@ export default function Checkout({ loaderData, actionData }: Route.ComponentProp
     const paying = navigation.state !== 'idle' && navigation.formAction === '/checkout';
 
     return (
-        <main className='mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 px-4 py-10'>
+        <main className='mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 px-4 py-10 sm:px-6'>
             <div className='flex flex-col gap-2'>
-                <h1 className='text-3xl font-bold tracking-tight'>Checkout</h1>
-                <p className='text-muted-foreground'>
-                    <Link to='/cart' className='underline underline-offset-4 hover:text-foreground'>
-                        Back to cart
-                    </Link>
-                </p>
+                <Link
+                    to='/cart'
+                    className='inline-flex items-center gap-1 self-start text-sm font-medium text-muted-foreground hover:text-foreground'
+                >
+                    <ArrowLeft className='size-4' aria-hidden />
+                    Back to cart
+                </Link>
+                <h1 className='text-3xl font-bold tracking-[-0.025em] sm:text-4xl'>Checkout</h1>
             </div>
 
             <OrderSummary quote={quote} />
 
             {signedIn ? (
-                <Form method='post' className='flex flex-col gap-3'>
+                <Form method='post' className='flex flex-col gap-4'>
                     {hasFiles && <ImmediateDeliveryConsent invalid={actionData?.consentMissing === true} />}
                     {actionData?.error && (
                         <p id='checkout-error' role='alert' className='text-sm text-destructive'>
@@ -96,16 +98,16 @@ export default function Checkout({ loaderData, actionData }: Route.ComponentProp
                         <Lock aria-hidden />
                         {paying ? 'Opening the payment page…' : `Pay ${formatPrice(quote.totalCents)}`}
                     </Button>
-                    <p className='text-sm text-muted-foreground'>
+                    <p className='text-sm leading-relaxed text-muted-foreground'>
                         You&apos;ll pay on Stripe&apos;s secure payment page.
                         {hasPrints && ' It asks where to send your prints: we ship within Finland for now.'}
                         {hasFiles && ' Your files are ready to download as soon as the payment goes through.'}
                     </p>
                 </Form>
             ) : (
-                <div className='flex flex-col gap-3 rounded-lg border p-5'>
-                    <p className='font-medium'>Sign in to pay</p>
-                    <p className='text-sm text-muted-foreground'>
+                <div className='flex flex-col gap-3 rounded-xl border border-border bg-card p-5 sm:p-6'>
+                    <p className='font-semibold'>Sign in to pay</p>
+                    <p className='text-sm leading-relaxed text-muted-foreground'>
                         {hasFiles
                             ? 'Your purchases are kept in your account, so you can download the files again whenever you need them.'
                             : 'Your orders are kept in your account, so you can follow them until they arrive.'}
@@ -125,7 +127,7 @@ export default function Checkout({ loaderData, actionData }: Route.ComponentProp
  */
 function ImmediateDeliveryConsent({ invalid }: { invalid: boolean }) {
     return (
-        <label className='flex items-start gap-3 rounded-lg border p-4 text-sm'>
+        <label className='flex cursor-pointer items-start gap-3 rounded-xl border border-border bg-surface-subtle p-4 text-sm leading-relaxed'>
             <input
                 type='checkbox'
                 name={CONSENT_FIELD}
@@ -145,28 +147,32 @@ function ImmediateDeliveryConsent({ invalid }: { invalid: boolean }) {
 
 function OrderSummary({ quote }: { quote: CartQuote }) {
     return (
-        <section aria-labelledby='summary-heading' className='rounded-lg border p-5'>
+        <section aria-labelledby='summary-heading' className='rounded-xl border border-border bg-card p-5 sm:p-6'>
             <h2 id='summary-heading' className='sr-only'>
                 Your order
             </h2>
-            <ul className='flex flex-col gap-2 border-b pb-4'>
+            <ul className='flex flex-col gap-2.5 border-b border-border pb-4'>
                 {quote.lines.map((line) => (
-                    <li key={cartItemKey(line)} className='flex justify-between gap-4'>
+                    <li key={cartItemKey(line)} className='flex justify-between gap-4 text-sm'>
                         <span>
-                            {line.quantity > 1 && `${line.quantity} × `}
-                            {line.title}{' '}
-                            <span className='text-sm text-muted-foreground'>
+                            <span className='font-medium'>
+                                {line.quantity > 1 && `${line.quantity} × `}
+                                {line.title}
+                            </span>{' '}
+                            <span className='text-muted-foreground'>
                                 · {line.print ? `print, ${printOptionText(line.print)}` : 'model file'}
                             </span>
                         </span>
-                        <span className='tabular-nums'>{formatPrice(line.unitPriceCents * line.quantity)}</span>
+                        <span className='font-medium tabular-nums'>
+                            {formatPrice(line.unitPriceCents * line.quantity)}
+                        </span>
                     </li>
                 ))}
                 {quote.parcelSize && (
-                    <li className='flex justify-between gap-4'>
+                    <li className='flex justify-between gap-4 text-sm'>
                         <span>
                             Shipping{' '}
-                            <span className='text-sm text-muted-foreground'>
+                            <span className='text-muted-foreground'>
                                 · {PARCEL_SIZE_NAMES[quote.parcelSize]} parcel
                             </span>
                         </span>
@@ -174,9 +180,9 @@ function OrderSummary({ quote }: { quote: CartQuote }) {
                     </li>
                 )}
             </ul>
-            <dl className='grid grid-cols-[1fr_auto] gap-y-1 pt-4'>
-                <dt className='font-semibold'>Total</dt>
-                <dd className='text-right font-semibold tabular-nums'>{formatPrice(quote.totalCents)}</dd>
+            <dl className='grid grid-cols-[1fr_auto] gap-y-1.5 pt-4'>
+                <dt className='text-base font-semibold'>Total</dt>
+                <dd className='text-right text-base font-semibold tabular-nums'>{formatPrice(quote.totalCents)}</dd>
                 <dt className='text-sm text-muted-foreground'>Includes VAT {formatVatRate(quote.vatRateBp)}</dt>
                 <dd className='text-right text-sm text-muted-foreground tabular-nums'>{formatPrice(quote.taxCents)}</dd>
             </dl>

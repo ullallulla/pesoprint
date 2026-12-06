@@ -43,15 +43,15 @@ export function ReviewsSection({ rating, page, mine, href }: ReviewsSectionProps
 
     return (
         <section id='reviews' aria-labelledby='reviews-heading' className='flex max-w-3xl scroll-mt-24 flex-col gap-6'>
-            <div className='flex flex-col gap-1'>
-                <h2 id='reviews-heading' className='text-xl font-semibold'>
+            <div className='flex flex-col gap-1.5'>
+                <h2 id='reviews-heading' className='text-xl font-bold tracking-[-0.015em]'>
                     Reviews
                 </h2>
                 {rating ? (
-                    <p className='flex items-center gap-2'>
+                    <p className='flex items-center gap-2 tabular-nums'>
                         <Stars value={rating.average} className='text-lg' />
                         <span>
-                            <span className='font-medium'>{formatRating(rating.average)} out of 5</span>{' '}
+                            <span className='font-semibold'>{formatRating(rating.average)} out of 5</span>{' '}
                             <span className='text-muted-foreground'>· {reviewCount(rating.count)}</span>
                         </span>
                     </p>
@@ -62,7 +62,7 @@ export function ReviewsSection({ rating, page, mine, href }: ReviewsSectionProps
             <YourReview mine={mine} />
 
             {others.length > 0 ? (
-                <ul className='flex flex-col divide-y'>
+                <ul className='flex flex-col divide-y divide-border'>
                     {others.map((review) => (
                         <li key={review.id} className='py-4 first:pt-0'>
                             <ReviewBody review={review} />
@@ -70,7 +70,7 @@ export function ReviewsSection({ rating, page, mine, href }: ReviewsSectionProps
                     ))}
                 </ul>
             ) : (
-                !rating && !mine?.review && <p className='text-muted-foreground'>No reviews yet.</p>
+                !rating && !mine?.review && <p className='text-sm text-muted-foreground'>No reviews yet.</p>
             )}
 
             <Pagination page={page.page} pageCount={pageCount} href={href} />
@@ -86,13 +86,13 @@ function ReviewBody({ review, author }: { review: Review; author?: string }) {
                 <span className='sr-only'>
                     Rated {review.rating} out of 5{review.body ? '.' : ''}
                 </span>
-                <span className='font-medium'>{author ?? review.author}</span>
+                <span className='font-semibold text-foreground'>{author ?? review.author}</span>
                 <span className='text-muted-foreground'>
                     <time dateTime={review.createdAt}>{formatDate(review.createdAt)}</time>
                     {review.editedAt && ' · edited'}
                 </span>
             </p>
-            {review.body && <p className='text-sm whitespace-pre-line'>{review.body}</p>}
+            {review.body && <p className='text-sm leading-relaxed whitespace-pre-line'>{review.body}</p>}
         </article>
     );
 }
@@ -101,7 +101,7 @@ function ReviewBody({ review, author }: { review: Review; author?: string }) {
 function YourReview({ mine }: { mine: MyReview | null }) {
     if (mine === null) {
         return (
-            <div className='flex flex-wrap items-center justify-between gap-3 rounded-lg border p-4'>
+            <div className='flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-surface-subtle p-4'>
                 <p className='text-sm'>Have this model? Sign in to review it.</p>
                 <SignInButton mode='modal'>
                     <Button variant='outline' size='sm'>
@@ -116,18 +116,18 @@ function YourReview({ mine }: { mine: MyReview | null }) {
     if (!review) {
         if (!eligible) return null;
         return (
-            <div className='flex flex-col gap-3 rounded-lg border p-4'>
-                <h3 className='font-medium'>Write a review</h3>
+            <div className='flex flex-col gap-3 rounded-xl border border-border bg-card p-5'>
+                <h3 className='font-semibold'>Write a review</h3>
                 <ReviewForm />
             </div>
         );
     }
 
     return (
-        <div className='flex flex-col gap-3 rounded-lg border p-4'>
-            <h3 className='text-sm font-medium text-muted-foreground'>Your review</h3>
+        <div className='flex flex-col gap-3 rounded-xl border border-border bg-card p-5'>
+            <h3 className='text-sm font-semibold text-muted-foreground'>Your review</h3>
             {review.hidden && (
-                <p className='flex items-start gap-2 rounded-md bg-muted p-3 text-sm'>
+                <p className='flex items-start gap-2 rounded-lg bg-muted p-3 text-sm'>
                     <EyeOff className='mt-0.5 size-4 shrink-0' aria-hidden />
                     The shop has hidden this review, so only you can see it. Changing it won&apos;t show it again.
                 </p>
@@ -135,7 +135,7 @@ function YourReview({ mine }: { mine: MyReview | null }) {
             <ReviewBody review={review} author='You' />
             {eligible && (
                 <details className='group'>
-                    <summary className='cursor-pointer text-sm font-medium underline-offset-4 hover:underline'>
+                    <summary className='cursor-pointer text-sm font-medium text-accent-ink underline-offset-4 hover:underline'>
                         Change your review
                     </summary>
                     <div className='pt-3'>
@@ -178,9 +178,9 @@ function ReviewForm({ review }: { review?: Review }) {
                                 <Star
                                     aria-hidden
                                     className={cn(
-                                        'size-7 rounded-sm peer-checked:fill-current peer-checked:text-foreground peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ring',
+                                        'size-7 rounded-sm transition-colors peer-checked:fill-current peer-checked:text-star peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ring',
                                         rating !== null && value <= rating
-                                            ? 'fill-current text-foreground'
+                                            ? 'fill-current text-star'
                                             : 'text-muted-foreground',
                                     )}
                                 />

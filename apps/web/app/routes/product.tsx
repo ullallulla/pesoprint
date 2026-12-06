@@ -18,10 +18,10 @@ import { useState } from 'react';
 import { data, Link, redirect, useFetcher } from 'react-router';
 
 import { Breadcrumbs, type Crumb } from '~/components/catalog/breadcrumbs';
-import { ColourSwatch } from '~/components/colour-swatch';
-import { FavouriteButton } from '~/components/favourite-button';
 import { Markdown } from '~/components/catalog/markdown';
 import { ProductGallery } from '~/components/catalog/product-gallery';
+import { ColourSwatch } from '~/components/colour-swatch';
+import { FavouriteButton } from '~/components/favourite-button';
 import { FileDownloads, type DownloadableFile } from '~/components/file-downloads';
 import { RatingLine } from '~/components/rating-stars';
 import { ReviewsSection } from '~/components/reviews';
@@ -176,16 +176,20 @@ export default function Product({ loaderData }: Route.ComponentProps) {
     ];
 
     return (
-        <main className='mx-auto flex w-full max-w-7xl flex-1 flex-col gap-8 px-4 py-10'>
+        <main className='mx-auto flex w-full max-w-6xl flex-1 flex-col gap-10 px-4 py-10 sm:px-6'>
             <Breadcrumbs items={crumbs} />
 
-            <div className='grid gap-10 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]'>
-                <ProductGallery images={product.images} title={product.title} preview={product.preview} />
+            <div className='grid items-start gap-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]'>
+                <div className='lg:sticky lg:top-24'>
+                    <ProductGallery images={product.images} title={product.title} preview={product.preview} />
+                </div>
 
                 <div className='flex flex-col gap-6'>
                     <div className='flex items-start justify-between gap-4'>
                         <div className='flex flex-col gap-2'>
-                            <h1 className='text-3xl font-bold tracking-tight'>{product.title}</h1>
+                            <h1 className='text-3xl font-bold tracking-[-0.025em] sm:text-[2.125rem]'>
+                                {product.title}
+                            </h1>
                             {product.rating && (
                                 <a href='#reviews' className='self-start rounded-sm hover:underline'>
                                     <RatingLine rating={product.rating} />
@@ -200,8 +204,8 @@ export default function Product({ loaderData }: Route.ComponentProps) {
             </div>
 
             {product.description && (
-                <section aria-labelledby='about-heading' className='max-w-3xl'>
-                    <h2 id='about-heading' className='text-xl font-semibold'>
+                <section aria-labelledby='about-heading' className='max-w-3xl border-t border-border pt-8'>
+                    <h2 id='about-heading' className='text-xl font-bold tracking-[-0.015em]'>
                         About this model
                     </h2>
                     <div className='mt-3'>
@@ -210,12 +214,14 @@ export default function Product({ loaderData }: Route.ComponentProps) {
                 </section>
             )}
 
-            <ReviewsSection
-                rating={product.rating}
-                page={reviews}
-                mine={myReview}
-                href={(page) => `/models/${product.slug}${page > 1 ? `?reviews=${page}` : ''}#reviews`}
-            />
+            <div className='border-t border-border pt-8'>
+                <ReviewsSection
+                    rating={product.rating}
+                    page={reviews}
+                    mine={myReview}
+                    href={(page) => `/models/${product.slug}${page > 1 ? `?reviews=${page}` : ''}#reviews`}
+                />
+            </div>
         </main>
     );
 }
@@ -232,9 +238,15 @@ function GetThisModel({
     printsInCart: number;
     owned: LibraryItem | null;
 }) {
+    const hasDigital = isFreeDownload(product) || Boolean(owned) || isPaidFile(product);
+    const hasPrint = offersPrint(product) && product.printOptions.length > 0;
+
     return (
-        <section aria-labelledby='get-heading' className='flex flex-col gap-3 rounded-lg border p-5'>
-            <h2 id='get-heading' className='text-sm font-medium text-muted-foreground'>
+        <section
+            aria-labelledby='get-heading'
+            className='flex flex-col gap-5 rounded-xl border border-border bg-card p-5 sm:p-6'
+        >
+            <h2 id='get-heading' className='text-sm font-semibold text-muted-foreground'>
                 Get this model
             </h2>
             {isFreeDownload(product) && <FreeDownload product={product} />}
@@ -243,9 +255,8 @@ function GetThisModel({
             ) : (
                 isPaidFile(product) && <BuyFile product={product} inCart={inCart} />
             )}
-            {offersPrint(product) && product.printOptions.length > 0 && (
-                <OrderPrint product={product} inCart={printsInCart} />
-            )}
+            {hasDigital && hasPrint && <hr className='border-border' />}
+            {hasPrint && <OrderPrint product={product} inCart={printsInCart} />}
             <p className='text-xs text-muted-foreground'>Prices include VAT.</p>
         </section>
     );
@@ -259,16 +270,16 @@ function BuyFile({ product, inCart }: { product: CatalogProduct; inCart: boolean
     const error = fetcher.state === 'idle' ? fetcher.data?.error : null;
 
     return (
-        <div className='flex flex-col gap-2'>
+        <div className='flex flex-col gap-2.5'>
             <div className='flex flex-wrap items-center justify-between gap-3'>
                 <div>
-                    <p className='flex items-center gap-2 font-medium [&_svg]:size-4'>
+                    <p className='flex items-center gap-2 font-semibold tabular-nums [&_svg]:size-4 [&_svg]:text-accent-ink'>
                         <FileBox aria-hidden />
                         Model file · {formatPrice(product.digitalPriceCents!)}
                     </p>
-                    <p className='text-sm text-muted-foreground'>
+                    <p className='mt-0.5 text-sm text-muted-foreground'>
                         {added ? (
-                            <span className='inline-flex items-center gap-1'>
+                            <span className='inline-flex items-center gap-1 font-medium text-accent-ink'>
                                 <Check className='size-4' aria-hidden />
                                 In your cart
                             </span>
@@ -325,15 +336,15 @@ const trackDownload = (product: CatalogProduct) => (file: DownloadableFile) =>
 /** A model the visitor bought: its files to download instead of "Add to cart". */
 function OwnedFile({ product, owned }: { product: CatalogProduct; owned: LibraryItem }) {
     return (
-        <div className='flex flex-col gap-2'>
+        <div className='flex flex-col gap-3'>
             <div>
-                <p className='flex items-center gap-2 font-medium [&_svg]:size-4'>
+                <p className='flex items-center gap-2 font-semibold [&_svg]:size-4 [&_svg]:text-accent-ink'>
                     <Library aria-hidden />
                     In your library
                 </p>
-                <p className='text-sm text-muted-foreground'>
+                <p className='mt-0.5 text-sm text-muted-foreground'>
                     You own this model. Download it as often as you like, or find it any time in{' '}
-                    <Link to='/library' className='underline underline-offset-4 hover:text-foreground'>
+                    <Link to='/library' className='font-medium text-accent-ink underline underline-offset-4'>
                         your library
                     </Link>
                     .
@@ -354,13 +365,13 @@ function OwnedFile({ product, owned }: { product: CatalogProduct; owned: Library
 function FreeDownload({ product }: { product: CatalogProduct }) {
     const count = product.downloadCount;
     return (
-        <div className='flex flex-col gap-2'>
+        <div className='flex flex-col gap-3'>
             <div>
-                <p className='flex items-center gap-2 font-medium [&_svg]:size-4'>
+                <p className='flex items-center gap-2 font-semibold [&_svg]:size-4 [&_svg]:text-accent-ink'>
                     <Download aria-hidden />
                     Free download
                 </p>
-                <p className='text-sm text-muted-foreground'>
+                <p className='mt-0.5 text-sm text-muted-foreground'>
                     No account needed.
                     {count > 0 && ` Downloaded ${count.toLocaleString('en-IE')} ${count === 1 ? 'time' : 'times'}.`}
                 </p>
@@ -425,18 +436,18 @@ function OrderPrint({ product, inCart }: { product: CatalogProduct; inCart: numb
     const chosen = material && [material.name, colour?.name].filter(Boolean).join(', ');
 
     return (
-        <div className='flex flex-col gap-3'>
+        <div className='flex flex-col gap-4'>
             <div>
-                <p className='flex items-center gap-2 font-medium [&_svg]:size-4'>
+                <p className='flex items-center gap-2 font-semibold tabular-nums [&_svg]:size-4 [&_svg]:text-accent-ink'>
                     <Printer aria-hidden />
                     Printed for you · from {formatPrice(product.printBasePriceCents!)}
                 </p>
-                <p className='text-sm text-muted-foreground'>
+                <p className='mt-0.5 text-sm text-muted-foreground'>
                     {inCart > 0 ? (
                         <span className='inline-flex items-center gap-1'>
-                            <Check className='size-4' aria-hidden />
+                            <Check className='size-4 text-accent-ink' aria-hidden />
                             {inCart} in your cart ·{' '}
-                            <Link to='/cart' className='underline underline-offset-4 hover:text-foreground'>
+                            <Link to='/cart' className='font-medium text-accent-ink underline underline-offset-4'>
                                 View cart
                             </Link>
                         </span>
@@ -479,7 +490,7 @@ function OrderPrint({ product, inCart }: { product: CatalogProduct; inCart: numb
                 }
             >
                 <fieldset className='flex flex-col gap-2'>
-                    <legend className='mb-2 text-sm font-medium'>Material</legend>
+                    <legend className='mb-2 text-sm font-semibold'>Material</legend>
                     {materials.map((option) => {
                         // With colour options, a material that can print none of them can't be chosen.
                         const usable = !choosesColour || colours.some((entry) => inMaterial(entry, option.materialId));
@@ -487,8 +498,8 @@ function OrderPrint({ product, inCart }: { product: CatalogProduct; inCart: numb
                             <label
                                 key={option.materialId}
                                 className={cn(
-                                    'flex items-start gap-3 rounded-md border p-3 has-checked:border-primary has-checked:bg-primary/5 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring',
-                                    usable ? 'cursor-pointer' : 'cursor-not-allowed opacity-50',
+                                    'flex items-start gap-3 rounded-lg border border-border bg-surface-subtle/50 p-3 transition-[border-color,background-color] duration-150 has-checked:border-primary has-checked:bg-primary/[0.07] has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring dark:has-checked:bg-primary/15',
+                                    usable ? 'cursor-pointer hover:border-input' : 'cursor-not-allowed opacity-50',
                                 )}
                             >
                                 <input
@@ -502,7 +513,7 @@ function OrderPrint({ product, inCart }: { product: CatalogProduct; inCart: numb
                                     className='mt-0.5 size-4 accent-primary'
                                 />
                                 <span className='flex min-w-0 flex-1 flex-col gap-0.5'>
-                                    <span className='flex justify-between gap-3 text-sm font-medium'>
+                                    <span className='flex justify-between gap-3 text-sm font-semibold'>
                                         <span>{option.name}</span>
                                         <span className='tabular-nums'>{formatPrice(option.priceCents)}</span>
                                     </span>
@@ -522,11 +533,11 @@ function OrderPrint({ product, inCart }: { product: CatalogProduct; inCart: numb
 
                 {choosesColour ? (
                     <fieldset className='flex flex-col gap-2'>
-                        <legend className='mb-2 text-sm font-medium'>
+                        <legend className='mb-2 text-sm font-semibold'>
                             Colour
                             {material && <span className='font-normal text-muted-foreground'> in {material.name}</span>}
                         </legend>
-                        <div className='flex flex-wrap gap-2'>
+                        <div className='flex flex-wrap gap-2.5'>
                             {shown.map((option) => {
                                 const inStock = inMaterial(option, materialId!)?.inStock === true;
                                 return (
@@ -547,7 +558,7 @@ function OrderPrint({ product, inCart }: { product: CatalogProduct; inCart: numb
                                         />
                                         <ColourSwatch
                                             colours={option.colours}
-                                            className='block size-8 border-2 border-background shadow-[0_0_0_1px_var(--color-border)] peer-checked:shadow-[0_0_0_2px_var(--color-primary)] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ring peer-disabled:opacity-40'
+                                            className='block size-8 border-2 border-card shadow-[0_0_0_1px_var(--color-border)] transition-shadow duration-150 peer-checked:shadow-[0_0_0_2px_var(--color-primary)] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ring peer-disabled:opacity-40 dark:peer-checked:shadow-[0_0_0_2px_var(--color-accent-ink)]'
                                         />
                                         {!inStock && (
                                             <span
@@ -570,14 +581,14 @@ function OrderPrint({ product, inCart }: { product: CatalogProduct; inCart: numb
                     </p>
                 )}
 
-                <p className='text-sm' aria-live='polite'>
+                <p className='text-sm font-medium' aria-live='polite'>
                     {soldOut ? (
                         <span className='text-muted-foreground'>
                             Every colour is out of stock in {material?.name ?? 'this material'} right now.
                         </span>
                     ) : chosen ? (
                         <>
-                            <span className='text-muted-foreground'>Chosen:</span> {chosen}
+                            <span className='font-normal text-muted-foreground'>Chosen:</span> {chosen}
                         </>
                     ) : null}
                 </p>
@@ -595,10 +606,17 @@ function OrderPrint({ product, inCart }: { product: CatalogProduct; inCart: numb
                             max={MAX_PRINT_QUANTITY}
                             defaultValue={1}
                             required
-                            className='w-20'
+                            className='w-20 tabular-nums'
                         />
                     </div>
-                    <Button type='submit' name='intent' value='add-print' disabled={soldOut || adding}>
+                    <Button
+                        type='submit'
+                        name='intent'
+                        value='add-print'
+                        size='lg'
+                        className='flex-1 sm:flex-initial'
+                        disabled={soldOut || adding}
+                    >
                         <ShoppingCart aria-hidden />
                         {material && validQuantity
                             ? `Add to cart · ${formatPrice(material.priceCents * quantity)}`
@@ -606,7 +624,7 @@ function OrderPrint({ product, inCart }: { product: CatalogProduct; inCart: numb
                     </Button>
                 </div>
                 {product.parcelSize && (
-                    <p className='text-xs text-muted-foreground'>
+                    <p className='text-xs leading-relaxed text-muted-foreground tabular-nums'>
                         Ships in a {PARCEL_SIZE_NAMES[product.parcelSize]} parcel:{' '}
                         {formatPrice(INTERIM_SHIPPING_CENTS[product.parcelSize])} shipping. Prints in one order share a
                         parcel, sized for the largest.
@@ -624,12 +642,16 @@ function OrderPrint({ product, inCart }: { product: CatalogProduct; inCart: numb
 
 function Details({ product }: { product: CatalogProduct }) {
     const license = product.license ? LICENSES[product.license] : null;
+    const hasAny =
+        Boolean(product.size) || product.printWeightG !== null || Boolean(license) || product.files.length > 0;
+    if (!hasAny) return null;
+
     return (
-        <dl className='grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 text-sm'>
+        <dl className='grid grid-cols-[auto_1fr] gap-x-6 gap-y-2.5 rounded-xl border border-border bg-surface-subtle p-4 text-sm'>
             {product.size && (
                 <>
                     <dt className='text-muted-foreground'>Printed size</dt>
-                    <dd>
+                    <dd className='font-mono text-[0.8125rem] tabular-nums'>
                         {product.size.x} × {product.size.y} × {product.size.z} mm
                     </dd>
                 </>
@@ -637,7 +659,7 @@ function Details({ product }: { product: CatalogProduct }) {
             {product.printWeightG !== null && (
                 <>
                     <dt className='text-muted-foreground'>Filament</dt>
-                    <dd>about {product.printWeightG} g</dd>
+                    <dd className='font-mono text-[0.8125rem] tabular-nums'>about {product.printWeightG} g</dd>
                 </>
             )}
             {license && (
@@ -647,7 +669,7 @@ function Details({ product }: { product: CatalogProduct }) {
                         {license.url ? (
                             <a
                                 href={license.url}
-                                className='underline underline-offset-4'
+                                className='font-medium text-accent-ink underline underline-offset-4'
                                 rel='license noopener noreferrer'
                             >
                                 {license.name}
@@ -662,11 +684,11 @@ function Details({ product }: { product: CatalogProduct }) {
                 <>
                     <dt className='text-muted-foreground'>Files</dt>
                     <dd>
-                        <ul>
+                        <ul className='flex flex-col gap-1'>
                             {product.files.map((file) => (
-                                <li key={file.filename}>
+                                <li key={file.filename} className='break-all'>
                                     {file.filename}{' '}
-                                    <span className='text-muted-foreground'>
+                                    <span className='font-mono text-xs text-muted-foreground'>
                                         ({file.format.toUpperCase()}, {formatBytes(file.sizeBytes)})
                                     </span>
                                 </li>

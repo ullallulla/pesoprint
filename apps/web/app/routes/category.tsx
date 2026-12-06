@@ -2,11 +2,11 @@ import { data, Link } from 'react-router';
 
 import { Breadcrumbs, type Crumb } from '~/components/catalog/breadcrumbs';
 import { CatalogBrowser } from '~/components/catalog/catalog-browser';
-import { Button } from '~/components/ui/button';
 import { catalogSearch, parseCatalogParams } from '~/lib/catalog-params';
 import { getCategoryTree, listProducts } from '~/lib/catalog.server';
 import { pageMeta } from '~/lib/seo';
 import { absoluteUrl } from '~/lib/site.server';
+import { cn } from '~/lib/utils';
 
 import type { Route } from './+types/category';
 
@@ -62,10 +62,10 @@ export default function Category({ loaderData }: Route.ComponentProps) {
     ];
 
     return (
-        <main className='mx-auto flex w-full max-w-7xl flex-1 flex-col gap-8 px-4 py-10'>
-            <div className='space-y-3'>
+        <main className='mx-auto flex w-full max-w-6xl flex-1 flex-col gap-7 px-4 py-10 sm:px-6'>
+            <div className='flex flex-col gap-2.5'>
                 <Breadcrumbs items={crumbs} />
-                <h1 className='text-3xl font-bold tracking-tight'>{category.name}</h1>
+                <h1 className='text-3xl font-bold tracking-[-0.025em] sm:text-4xl'>{category.name}</h1>
                 {category.description && <p className='max-w-2xl text-muted-foreground'>{category.description}</p>}
             </div>
 
@@ -73,20 +73,32 @@ export default function Category({ loaderData }: Route.ComponentProps) {
                 <nav aria-label={`Categories in ${parent?.name ?? category.name}`}>
                     <ul className='flex flex-wrap gap-2'>
                         <li>
-                            <Button asChild size='sm' variant={category.slug === parentSlug ? 'secondary' : 'ghost'}>
-                                <Link to={`/categories/${parentSlug}`}>All {parent?.name ?? category.name}</Link>
-                            </Button>
+                            <Link
+                                to={`/categories/${parentSlug}`}
+                                className={cn(
+                                    'inline-flex h-8.5 items-center rounded-lg border px-3 text-sm font-medium transition-colors',
+                                    category.slug === parentSlug
+                                        ? 'border-primary/40 bg-secondary text-foreground'
+                                        : 'border-transparent text-muted-foreground hover:bg-accent hover:text-foreground',
+                                )}
+                            >
+                                All {parent?.name ?? category.name}
+                            </Link>
                         </li>
                         {subcategories.map((sub) => (
                             <li key={sub.slug}>
-                                <Button asChild size='sm' variant={sub.slug === category.slug ? 'secondary' : 'ghost'}>
-                                    <Link
-                                        to={`/categories/${sub.slug}`}
-                                        aria-current={sub.slug === category.slug ? 'page' : undefined}
-                                    >
-                                        {sub.name}
-                                    </Link>
-                                </Button>
+                                <Link
+                                    to={`/categories/${sub.slug}`}
+                                    aria-current={sub.slug === category.slug ? 'page' : undefined}
+                                    className={cn(
+                                        'inline-flex h-8.5 items-center rounded-lg border px-3 text-sm font-medium transition-colors',
+                                        sub.slug === category.slug
+                                            ? 'border-primary/40 bg-secondary text-foreground'
+                                            : 'border-transparent text-muted-foreground hover:bg-accent hover:text-foreground',
+                                    )}
+                                >
+                                    {sub.name}
+                                </Link>
                             </li>
                         ))}
                     </ul>

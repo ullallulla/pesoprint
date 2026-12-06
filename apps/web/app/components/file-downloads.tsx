@@ -28,10 +28,13 @@ export function FileDownloads({
     return (
         <ul className='flex flex-col gap-2'>
             {files.map((file) => (
-                <li key={file.id} className='flex flex-wrap items-center justify-between gap-2'>
-                    <span className='min-w-0 truncate text-sm'>
+                <li
+                    key={file.id}
+                    className='flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border bg-surface-subtle px-3 py-2'
+                >
+                    <span className='min-w-0 truncate text-sm font-medium'>
                         {file.filename}{' '}
-                        <span className='text-muted-foreground'>
+                        <span className='font-mono text-xs font-normal text-muted-foreground'>
                             ({file.format.toUpperCase()}, {formatBytes(file.sizeBytes)})
                         </span>
                     </span>

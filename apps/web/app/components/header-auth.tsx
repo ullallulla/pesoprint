@@ -10,27 +10,29 @@ export function HeaderAuth() {
         <>
             <Show when='signed-out'>
                 <SignInButton mode='modal'>
-                    <Button size='sm'>Sign in</Button>
+                    <Button size='sm' className='h-8.5 px-3 text-xs sm:h-9 sm:px-4 sm:text-sm'>
+                        Sign in
+                    </Button>
                 </SignInButton>
             </Show>
             <Show when='signed-in'>
-                <Button asChild variant='ghost' size='sm'>
+                <Button asChild variant='ghost' size='sm' className='h-9'>
                     <Link to='/favourites'>
                         <Heart aria-hidden />
                         {/* Icons only on phones, where the header is narrow. */}
-                        <span className='sr-only sm:not-sr-only'>Favourites</span>
+                        <span className='sr-only lg:not-sr-only'>Favourites</span>
                     </Link>
                 </Button>
-                <Button asChild variant='ghost' size='sm'>
+                <Button asChild variant='ghost' size='sm' className='h-9'>
                     <Link to='/orders'>
                         <Package aria-hidden />
-                        <span className='sr-only sm:not-sr-only'>Orders</span>
+                        <span className='sr-only lg:not-sr-only'>Orders</span>
                     </Link>
                 </Button>
-                <Button asChild variant='ghost' size='sm'>
+                <Button asChild variant='ghost' size='sm' className='h-9'>
                     <Link to='/library'>
                         <Library aria-hidden />
-                        <span className='sr-only sm:not-sr-only'>Library</span>
+                        <span className='sr-only lg:not-sr-only'>Library</span>
                     </Link>
                 </Button>
                 <AdminLink />
@@ -50,10 +52,10 @@ function AdminLink() {
         return null;
     }
     return (
-        <Button asChild variant='ghost' size='sm'>
+        <Button asChild variant='ghost' size='sm' className='h-9'>
             <Link to='/admin'>
                 <LayoutDashboard aria-hidden />
-                Admin
+                <span className='sr-only lg:not-sr-only'>Admin</span>
             </Link>
         </Button>
     );

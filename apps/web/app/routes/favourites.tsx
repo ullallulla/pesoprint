@@ -42,10 +42,10 @@ export async function action(args: Route.ActionArgs) {
 export default function FavouritesPage({ loaderData }: Route.ComponentProps) {
     const { items } = loaderData;
     return (
-        <main className='mx-auto flex w-full max-w-7xl flex-1 flex-col gap-6 px-4 py-10'>
+        <main className='mx-auto flex w-full max-w-6xl flex-1 flex-col gap-7 px-4 py-10 sm:px-6'>
             {items === null ? (
                 <>
-                    <h1 className='text-3xl font-bold tracking-tight'>Sign in to see your favourites</h1>
+                    <h1 className='text-3xl font-bold tracking-[-0.025em]'>Sign in to see your favourites</h1>
                     <p className='text-muted-foreground'>Save models with the heart to find them again later.</p>
                     <SignInButton mode='modal'>
                         <Button className='self-start'>Sign in</Button>
@@ -54,21 +54,21 @@ export default function FavouritesPage({ loaderData }: Route.ComponentProps) {
             ) : (
                 <>
                     <div className='flex flex-col gap-2'>
-                        <h1 className='text-3xl font-bold tracking-tight'>Your favourites</h1>
+                        <h1 className='text-3xl font-bold tracking-[-0.025em] sm:text-4xl'>Your favourites</h1>
                         <p className='text-muted-foreground'>Models you saved, the most recent first.</p>
                     </div>
                     {items.length === 0 ? (
-                        <div className='flex flex-col items-start gap-4'>
+                        <div className='flex flex-col items-start gap-4 rounded-xl border border-dashed border-border bg-surface-subtle p-8'>
                             <p className='flex items-center gap-2 text-muted-foreground'>
                                 Nothing saved yet. Tap the <Heart className='size-4' aria-label='heart' /> on a model to
                                 save it here.
                             </p>
-                            <Button asChild variant='outline'>
+                            <Button asChild>
                                 <Link to='/models'>Browse models</Link>
                             </Button>
                         </div>
                     ) : (
-                        <ul className='grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4'>
+                        <ul className='grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4'>
                             {items.map((item, index) => (
                                 <li key={item.productId} className='relative flex'>
                                     <ProductCard product={item.product} eager={index < 4} />
@@ -77,7 +77,7 @@ export default function FavouritesPage({ loaderData }: Route.ComponentProps) {
                                         saved
                                         productId={item.productId}
                                         modelTitle={item.product.title}
-                                        className='absolute top-2 right-2 z-10 [&_button]:bg-background/90'
+                                        className='absolute top-2.5 right-2.5 z-10 [&_button]:bg-background/90 dark:[&_button]:bg-card/90'
                                     />
                                 </li>
                             ))}
